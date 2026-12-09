@@ -1,0 +1,2507 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LobbyChat</title>
+  <link rel="icon" type="image/png" href="/assets/lobbychat-mascot.png">
+  <link rel="apple-touch-icon" href="/assets/lobbychat-mascot.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <link rel="stylesheet" href="/style.css?v=20261119-admin-lobbyarcade-v1">
+</head>
+<body class="guest">
+  <div class="app-shell">
+    <nav class="sidebar" aria-label="Navegação principal">
+      <a class="brand nav-link active" href="#home" data-route="home" aria-label="Ir para inicio">
+        <img class="brand-wordmark" src="/assets/top-left-wordmark.svg" alt="LobbyChat">
+      </a>
+
+      <div class="nav-stack">
+        <a class="nav-link" href="#feed" data-route="feed">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14a2 2 0 0 1 2 2v10.5a2 2 0 0 1-2 2H9.2L5 21.2v-2.7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm1 4v2h12V8H6Zm0 4v2h8v-2H6Z"/></svg></span>
+          <span>Feed</span>
+        </a>
+        <a class="nav-link" href="#communities" data-route="communities">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.8 11.5a3.8 3.8 0 1 1 0-7.5 3.8 3.8 0 0 1 0 7.5Zm0 1.8c3.6 0 6.5 2 6.5 4.5 0 .7-.5 1.2-1.2 1.2H3.5c-.7 0-1.2-.5-1.2-1.2 0-2.5 2.9-4.5 6.5-4.5Zm7.4-1.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm0 1.7c3 0 5.5 1.7 5.5 3.8 0 .6-.5 1.1-1.1 1.1h-3.7c.1-.3.2-.7.2-1.1 0-1.5-.8-2.8-2.1-3.8h1.2Z"/></svg></span>
+          <span>Comunidades</span>
+        </a>
+        <a class="nav-link" href="#profile" data-route="profile">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-4.2 0-7.5 2.3-7.5 5.2 0 .8.6 1.3 1.4 1.3h12.2c.8 0 1.4-.5 1.4-1.3 0-2.9-3.3-5.2-7.5-5.2Z"/></svg></span>
+          <span>Perfil</span>
+        </a>
+        <a class="nav-link" href="#messages" data-route="messages">
+          <span class="nav-icon message-nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H7.8L2 22V7a2 2 0 0 1 2-2Zm2 4v2h12V9H6Zm0 4v2h8v-2H6Z"/></svg>
+          </span>
+          <span>Mensagens</span>
+          <span class="nav-badge" id="messageUnreadBadge">0</span>
+        </a>
+        <a class="nav-link" href="#notifications" data-route="notifications">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.4-1.8H9.6A2.5 2.5 0 0 0 12 22Zm8-5-2-2.2V10a6 6 0 1 0-12 0v4.8L4 17v1h16v-1Z"/></svg></span>
+          <span>Notificações</span>
+          <span class="nav-badge nav-badge-purple" id="notificationUnreadBadge">0</span>
+        </a>
+        <a class="nav-link" href="#friends" data-route="friends">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8.8 11.5a3.8 3.8 0 1 1 0-7.5 3.8 3.8 0 0 1 0 7.5Zm0 1.8c3.6 0 6.5 2 6.5 4.5 0 .7-.5 1.2-1.2 1.2H3.5c-.7 0-1.2-.5-1.2-1.2 0-2.5 2.9-4.5 6.5-4.5Zm7.4-1.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm0 1.7c3 0 5.5 1.7 5.5 3.8 0 .6-.5 1.1-1.1 1.1h-3.7c.1-.3.2-.7.2-1.1 0-1.5-.8-2.8-2.1-3.8h1.2Z"/></svg></span>
+          <span>Amigos</span>
+        </a>
+        <a class="nav-link" href="#games" data-route="games" aria-label="Jogos">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 5h10a4 4 0 0 1 3.9 3.1l1.5 7a3.2 3.2 0 0 1-5.4 2.9l-2-2H9l-2 2a3.2 3.2 0 0 1-5.4-2.9l1.5-7A4 4 0 0 1 7 5Zm-1 4v2H4v2h2v2h2v-2h2v-2H8V9H6Zm10 1a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm3 3a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg></span>
+          <span>Jogos</span>
+        </a>
+        <a class="nav-link" href="#store" data-route="store">
+          <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 6V4a5 5 0 0 1 10 0v2h3l-1.2 14.1A2.1 2.1 0 0 1 16.7 22H7.3a2.1 2.1 0 0 1-2.1-1.9L4 6h3Zm2 0h6V4a3 3 0 0 0-6 0v2Zm.2 4.5a1 1 0 1 0-2 0A4.8 4.8 0 0 0 12 15.3a4.8 4.8 0 0 0 4.8-4.8 1 1 0 1 0-2 0A2.8 2.8 0 0 1 12 13.3a2.8 2.8 0 0 1-2.8-2.8Z"/></svg></span>
+          <span>Loja</span>
+        </a>
+        <button class="nav-link" type="button" data-open-advertiser aria-label="Central do Anunciante"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l8 4V5L7 9H3Zm14-3v12h2V6h-2ZM6 17l2 5h3l-2-5H6Z"/></svg></span><span>Anunciar</span></button>
+      </div>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-bug-report-button" id="openBugReportBtn" type="button">
+          <span class="sidebar-bug-report-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" focusable="false"><path d="M12 2a4 4 0 0 1 4 4v1h1.5A3.5 3.5 0 0 1 21 10.5v1.7c0 4.8-3.9 8.8-8.8 8.8h-.4C6.9 21 3 17 3 12.2v-1.7A3.5 3.5 0 0 1 6.5 7H8V6a4 4 0 0 1 4-4Zm0 2a2 2 0 0 0-2 2v1h4V6a2 2 0 0 0-2-2ZM6.5 9A1.5 1.5 0 0 0 5 10.5v1.7C5 15.9 8 19 11.8 19h.4c3.8 0 6.8-3.1 6.8-6.8v-1.7A1.5 1.5 0 0 0 17.5 9H17v3h-2V9H9v3H7V9h-.5Zm3 6a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm5 0a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Z"/></svg>
+          </span>
+          <span>Reportar bug</span>
+        </button>
+        <div class="sidebar-user-card">
+          <span class="sidebar-user-avatar" id="sidebarUserAvatar" aria-hidden="true"></span>
+          <div class="sidebar-user-meta">
+            <strong id="sidebarUserName">Player</strong>
+            <span><i aria-hidden="true"></i> Online</span>
+          </div>
+          <div class="sidebar-user-menu-wrap" id="sidebarUserMenuWrap">
+            <button class="sidebar-user-more" id="sidebarUserMoreBtn" type="button" data-sidebar-menu-toggle aria-label="Mais opções" aria-haspopup="menu" aria-expanded="false">...</button>
+            <div class="sidebar-user-menu" id="sidebarUserMenu" role="menu" hidden>
+              <button type="button" data-sidebar-menu-action="settings">Configurações</button>
+              <button type="button" id="sidebarAdminMenuBtn" data-sidebar-menu-action="admin" hidden>Painel admin</button>
+              <button type="button" data-sidebar-menu-action="contact">Contato</button>
+              <button class="danger" type="button" data-sidebar-menu-action="switch-account">Trocar de conta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="content">
+      <img class="top-left-brand" src="/assets/top-left-wordmark.svg" alt="LobbyChat">
+      <section class="page active" id="homePage" data-page="home">
+        <div class="hero-grid">
+          <div class="hero-copy login-showcase">
+            <div class="login-art-frame"><img class="login-left-art" src="/assets/login-panel-visual.png" alt="Arte do LobbyChat com mascote gamer e cartões para conversar com amigos, jogar em squad, subir no ranked e participar de comunidades"></div>
+          </div>
+
+          <div class="auth-panel" id="loginPanel" aria-label="Login e cadastro">
+            <div class="tabs" role="tablist">
+              <button class="tab-button active" type="button" data-auth-tab="login">Login</button>
+              <button class="tab-button" type="button" data-auth-tab="signup">Cadastro</button>
+            </div>
+
+            <form class="auth-form active" id="loginForm" data-auth-form="login">
+              <label>
+                Email
+                <input type="email" id="loginEmail" placeholder="voce@gamer.com" autocomplete="email">
+              </label>
+              <label>
+                Senha
+                <span class="password-field">
+                  <input type="password" id="loginPassword" placeholder="Sua senha" autocomplete="current-password">
+                  <button class="password-toggle" type="button" data-password-toggle="loginPassword" aria-label="Mostrar senha" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5.2 0 8.6 4.5 9.7 6.2a1.5 1.5 0 0 1 0 1.6C20.6 14.5 17.2 19 12 19s-8.6-4.5-9.7-6.2a1.5 1.5 0 0 1 0-1.6C3.4 9.5 6.8 5 12 5Zm0 2C8.1 7 5.4 10.1 4.3 12c1.1 1.9 3.8 5 7.7 5s6.6-3.1 7.7-5C18.6 10.1 15.9 7 12 7Zm0 2.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z"/></svg>
+                  </button>
+                </span>
+              </label>
+              <label class="checkbox-row">
+                <input type="checkbox" id="rememberLoginInput">
+                <span>Permanecer logado?</span>
+              </label>
+              <button class="auth-inline-link" id="forgotPasswordBtn" type="button">Esqueceu sua senha?</button>
+              <button class="primary-button full" type="submit">Entrar na rede</button>
+              <div class="auth-social-divider"><span>ou entre com</span></div>
+              <div class="auth-social-grid">
+                <button class="social-button discord" id="discordLoginButton" type="button">
+                  <svg viewBox="0 0 245 240" aria-hidden="true" focusable="false">
+                    <path d="M104.4 104.9c-5.7 0-10.2 5-10.2 11.1s4.6 11.1 10.2 11.1c5.7 0 10.3-5 10.2-11.1 0-6.1-4.5-11.1-10.2-11.1Zm36.3 0c-5.7 0-10.2 5-10.2 11.1s4.6 11.1 10.2 11.1c5.7 0 10.3-5 10.2-11.1 0-6.1-4.5-11.1-10.2-11.1Z"/>
+                    <path d="M189.5 20h-134C44.2 20 35 29.2 35 40.6v135.2c0 11.4 9.2 20.6 20.5 20.6h113.4l-5.3-18.5 12.8 11.9 12.1 11.2 21.5 19V40.6C210 29.2 200.8 20 189.5 20Zm-39.1 130.6s-3.6-4.3-6.6-8.1c13.1-3.7 18.1-11.9 18.1-11.9-4.1 2.7-8 4.6-11.5 5.9-5 2.1-9.8 3.4-14.5 4.2-9.6 1.8-18.4 1.3-25.9-.1-5.7-1.1-10.6-2.7-14.7-4.2-2.3-.9-4.8-2-7.3-3.4-.3-.2-.6-.3-.9-.5-.2-.1-.3-.2-.4-.3-1.8-1-2.8-1.7-2.8-1.7s4.8 8 17.5 11.8c-3 3.8-6.7 8.3-6.7 8.3-22.1-.7-30.5-15.2-30.5-15.2 0-32.2 14.4-58.3 14.4-58.3 14.4-10.8 28.1-10.5 28.1-10.5l1 1.2c-18 5.2-26.3 13.1-26.3 13.1s2.2-1.2 5.9-2.8c10.7-4.7 19.2-5.9 22.7-6.2.6-.1 1.1-.2 1.7-.2 6.1-.8 13-1 20.2-.2 9.5 1.1 19.7 3.9 30.1 9.6 0 0-7.9-7.5-24.9-12.7l1.4-1.6s13.7-.3 28.1 10.5c0 0 14.4 26.1 14.4 58.3 0 0-8.5 14.5-30.6 15.2Z"/>
+                  </svg>
+                  <span>Continuar com o Discord</span>
+                </button>
+                <div class="google-button-mount" id="googleLoginButton"></div>
+              </div>
+              <p class="auth-signup-text">Novo por aqui <button class="auth-signup-link" type="button" data-auth-tab="signup">Crie sua conta</button></p>
+              <div class="saved-accounts" id="savedAccounts"></div>
+            </form>
+
+            <form class="auth-form" id="signupForm" data-auth-form="signup">
+              <p class="google-signup-notice" id="googleSignupNotice" hidden>Conta Google confirmada. Agora escolha sua gamer tag para criar o perfil.</p>
+              <label>
+                Gamer tag
+                <input type="text" id="signupName" placeholder="Ex: NeonRider" maxlength="24">
+              </label>
+              <label>
+                Email
+                <input type="email" id="signupEmail" placeholder="voce@gamer.com" autocomplete="email">
+              </label>
+              <label id="signupPasswordLabel">
+                Senha
+                <span class="password-field">
+                  <input type="password" id="signupPassword" placeholder="8 caracteres, com letras e números" autocomplete="new-password" minlength="8" maxlength="128">
+                  <button class="password-toggle" type="button" data-password-toggle="signupPassword" aria-label="Mostrar senha" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5.2 0 8.6 4.5 9.7 6.2a1.5 1.5 0 0 1 0 1.6C20.6 14.5 17.2 19 12 19s-8.6-4.5-9.7-6.2a1.5 1.5 0 0 1 0-1.6C3.4 9.5 6.8 5 12 5Zm0 2C8.1 7 5.4 10.1 4.3 12c1.1 1.9 3.8 5 7.7 5s6.6-3.1 7.7-5C18.6 10.1 15.9 7 12 7Zm0 2.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z"/></svg>
+                  </button>
+                </span>
+              </label>
+              <label id="signupConfirmPasswordLabel">
+                Repetir senha
+                <span class="password-field">
+                  <input type="password" id="signupConfirmPassword" placeholder="Digite a senha novamente" autocomplete="new-password">
+                  <button class="password-toggle" type="button" data-password-toggle="signupConfirmPassword" aria-label="Mostrar senha" aria-pressed="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5.2 0 8.6 4.5 9.7 6.2a1.5 1.5 0 0 1 0 1.6C20.6 14.5 17.2 19 12 19s-8.6-4.5-9.7-6.2a1.5 1.5 0 0 1 0-1.6C3.4 9.5 6.8 5 12 5Zm0 2C8.1 7 5.4 10.1 4.3 12c1.1 1.9 3.8 5 7.7 5s6.6-3.1 7.7-5C18.6 10.1 15.9 7 12 7Zm0 2.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z"/></svg>
+                  </button>
+                </span>
+              </label>
+              <label>
+                Data de nascimento
+                <span class="birthday-fields">
+                  <select id="signupBirthDay" aria-label="Dia de nascimento"></select>
+                  <select id="signupBirthMonth" aria-label="Mês de nascimento"></select>
+                  <select id="signupBirthYear" aria-label="Ano de nascimento"></select>
+                </span>
+              </label>
+              <button class="primary-button full" type="submit">Criar conta</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="login-landing" aria-label="Conheça o LobbyChat">
+          <section class="landing-highlights" id="recursos" aria-labelledby="landingHighlightsTitle">
+            <div class="landing-section-heading">
+              <span class="landing-eyebrow">Seu próximo lobby começa aqui</span>
+              <h2 id="landingHighlightsTitle">Mais perto da sua <span>próxima partida.</span></h2>
+              <p>Um espaço para encontrar sua galera, combinar o jogo e continuar em contato depois da partida.</p>
+            </div>
+            <div class="landing-feature-grid">
+              <article class="landing-feature-card landing-feature-cyan">
+                <span class="landing-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5h-5l-4.8 4v-4h-1A2.7 2.7 0 0 1 4 13.3V5.5Z"/><path d="M8 9h8M8 12h5"/></svg></span>
+                <h3>Converse no seu ritmo</h3>
+                <p>Mensagens, grupos e reações para manter a conversa viva antes e depois da partida.</p>
+                <span class="landing-card-glow" aria-hidden="true"></span>
+              </article>
+              <article class="landing-feature-card landing-feature-purple">
+                <span class="landing-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 3.8 2.8l1 3.3a2.4 2.4 0 0 1-3.8 2.6L15.5 14h-7l-2.5 2.7a2.4 2.4 0 0 1-3.8-2.6l1-3.3A4 4 0 0 1 7 8Z"/><path d="M8 10v4m-2-2h4m6-.5h.01M18 13h.01"/></svg></span>
+                <h3>Jogue com a sua galera</h3>
+                <p>Mostre seus jogos favoritos e encontre pessoas que também estão procurando uma party.</p>
+                <span class="landing-card-glow" aria-hidden="true"></span>
+              </article>
+              <article class="landing-feature-card landing-feature-pink">
+                <span class="landing-feature-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.7-8-11a4.5 4.5 0 0 1 8-2.9A4.5 4.5 0 0 1 20 10c0 6.3-8 11-8 11Z"/><path d="m8 12 2.3 2.3L16 9"/></svg></span>
+                <h3>Faça parte de comunidades</h3>
+                <p>Descubra comunidades por jogo, acompanhe novidades e participe das conversas.</p>
+                <span class="landing-card-glow" aria-hidden="true"></span>
+              </article>
+            </div>
+          </section>
+
+          <section class="landing-showcase" aria-labelledby="landingShowcaseTitle">
+            <div class="landing-showcase-copy">
+              <span class="landing-eyebrow">Do primeiro “oi” ao GG</span>
+              <h2 id="landingShowcaseTitle">A partida acaba.<br><span>A amizade continua.</span></h2>
+              <p>Monte seu perfil gamer, compartilhe o que está jogando e transforme partidas aleatórias em amizades de verdade.</p>
+              <div class="landing-game-tags" aria-label="Exemplos de jogos"><span>Valorant</span><span>Minecraft</span><span>Fortnite</span><span>+ sua comunidade</span></div>
+              <button class="landing-text-link" type="button" data-auth-tab="signup">Criar meu perfil <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="landing-showcase-art" aria-hidden="true">
+              <div class="landing-art-orbit landing-art-orbit-one"></div>
+              <div class="landing-art-orbit landing-art-orbit-two"></div>
+              <img src="/assets/communities-hero-art.png" alt="">
+              <div class="landing-float-card landing-float-community"><span class="landing-float-dot"></span><span><strong>Squad reunido</strong><small>5 jogadores online</small></span><b>＋</b></div>
+              <div class="landing-float-card landing-float-chat"><span class="landing-chat-avatar">L</span><span><strong>LucasADM</strong><small>Bora fechar uma partida? 🎮</small></span></div>
+            </div>
+          </section>
+
+          <section class="landing-steps" aria-labelledby="landingStepsTitle">
+            <div class="landing-section-heading">
+              <span class="landing-eyebrow">É rapidinho</span>
+              <h2 id="landingStepsTitle">Seu lugar na party está <span>te esperando.</span></h2>
+            </div>
+            <div class="landing-step-grid">
+              <article><span>01</span><div><h3>Crie seu perfil</h3><p>Escolha sua gamer tag e conte quais jogos fazem parte da sua rotina.</p></div></article>
+              <article><span>02</span><div><h3>Encontre sua galera</h3><p>Adicione amigos, participe de comunidades e descubra novos parceiros de jogo.</p></div></article>
+              <article><span>03</span><div><h3>Partiu jogar</h3><p>Combine a próxima partida e mantenha o contato em um só lugar.</p></div></article>
+            </div>
+          </section>
+
+          <section class="landing-faq" aria-labelledby="landingFaqTitle">
+            <div class="landing-faq-heading"><span class="landing-eyebrow">Perguntas frequentes</span><h2 id="landingFaqTitle">Quer saber mais?</h2><p>Algumas respostas para você começar tranquilo.</p></div>
+            <div class="landing-faq-list">
+              <details><summary>O que posso fazer no LobbyChat?</summary><p>Você pode montar seu perfil gamer, conversar com amigos, formar grupos, participar de comunidades e explorar os jogos disponíveis no site.</p></details>
+              <details><summary>Como encontro pessoas que jogam os mesmos jogos?</summary><p>Adicione seus jogos favoritos ao perfil e explore as comunidades para encontrar jogadores com interesses parecidos.</p></details>
+              <details><summary>Posso controlar quem interage comigo?</summary><p>Sim. O LobbyChat oferece opções para bloquear e denunciar perfis, além de configurações de privacidade da conta.</p></details>
+              <details><summary>Como começo?</summary><p>Crie sua conta, escolha sua gamer tag e personalize o perfil. Depois, é só encontrar sua galera.</p></details>
+            </div>
+          </section>
+
+          <section class="landing-final-cta" aria-labelledby="landingCtaTitle">
+            <div><span class="landing-eyebrow">A próxima partida pode começar aqui</span><h2 id="landingCtaTitle">Bora montar esse lobby?</h2><p>Crie seu perfil e encontre sua próxima squad.</p></div>
+            <button class="landing-cta-button" type="button" data-auth-tab="signup">Criar minha conta <span aria-hidden="true">→</span></button>
+            <span class="landing-cta-spark landing-cta-spark-one" aria-hidden="true">✦</span><span class="landing-cta-spark landing-cta-spark-two" aria-hidden="true">✧</span>
+          </section>
+        </div>
+
+        <footer class="home-footer">&copy; 2026 LobbyChat. Todos os direitos reservados.</footer>
+
+        <div class="module-strip" aria-label="Módulos futuros">
+          <article><strong>Torneios</strong><span>Chaves, rankings e premiações.</span></article>
+          <article><strong>Grupos</strong><span>Comunidades por jogo e região.</span></article>
+          <article><strong>Marketplace</strong><span>Itens, boosts, skins e serviços.</span></article>
+        </div>
+      </section>
+
+      <section class="page" id="profilePage" data-page="profile">
+        <div class="profile-layout profile-redesign">
+          <main class="profile-main profile-main-redesign profile-main-panel">
+            <section class="profile-hero panel">
+              <div class="profile-hero-shade"></div>
+              <div class="profile-identity-panel">
+                <div class="avatar-frame profile-hero-avatar">
+                  <img id="profileAvatar" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=360&q=80" alt="Foto de perfil">
+                  <span class="profile-online-dot" aria-hidden="true"></span>
+                </div>
+                <div class="profile-name-block">
+                  <h2><span id="profileName">NeonRider</span></h2>
+                  <p class="profile-inline-bio" id="profileBio">Main duelist, fã de RPGs e sempre online para uma ranked bem jogada.</p>
+                  <div class="profile-meta-row">
+                    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>Brasil</span>
+                    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2Zm11 8H6v10h12V10Z"/></svg><span id="profileJoinedDate">Entrou em jan. de 2024</span></span>
+                  </div>
+                </div>
+                <button type="button" aria-haspopup="dialog" aria-controls="levelProgressDialog" aria-label="Ver progressão de nível" class="profile-level-pill" id="profileLevelPill">
+                  <span class="profile-level-icon" id="profileLevelIcon" aria-hidden="true">1</span>
+                  <div class="profile-level-copy">
+                    <strong id="profileLevelText">Nível 1</strong>
+                    <small id="profileLevelXp">0 XP</small>
+                  </div>
+                </button>
+                <div class="profile-action-row">
+                <button class="profile-edit-button" type="button" id="openProfileEditorBtn">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.6 10.8-10.8 3.4 3.4L7.4 20H4v-3.4ZM16 4.6l1.1-1.1a1.6 1.6 0 0 1 2.3 0l1.1 1.1a1.6 1.6 0 0 1 0 2.3L19.4 8 16 4.6Z"/></svg>
+                  Editar perfil
+                </button>
+                  <button class="profile-more-button" type="button" aria-label="Mais opções">...</button>
+                </div>
+                <div class="profile-stats">
+                  <span>Seguidores: <strong id="followerCount">0</strong></span>
+                  <span>Seguindo: <strong id="profileFollowingCount">0</strong></span>
+                </div>
+              </div>
+            </section>
+
+            <nav class="profile-tabs" aria-label="Navegação do perfil">
+              <button class="active" type="button" data-profile-tab="posts">Posts</button>
+              <button type="button" data-profile-tab="reposts">Repost</button>
+              <button type="button" data-profile-tab="media">Mídia</button>
+              <button type="button" data-profile-tab="likes">Curtidas</button>
+              <button type="button" data-profile-tab="badgers">Badgers</button>
+            </nav>
+
+            <section class="panel profile-feed-panel">
+              <div class="profile-posts-list" id="profileRecentPosts"></div>
+            </section>
+          </main>
+          <aside class="profile-right-column">
+            <section class="panel profile-side-card">
+              <div class="profile-panel-heading">
+                <h3>Comunidades</h3>
+                <button type="button">Ver todas</button>
+              </div>
+              <div class="profile-favorite-communities" id="profileFavoriteCommunities"></div>
+            </section>
+
+            <section class="panel profile-side-card profile-links-card">
+              <div class="profile-panel-heading">
+                <h3>Links</h3>
+                <div class="profile-links-menu-wrap" id="profileLinksMenuWrap">
+                  <button class="profile-links-add-button" id="openProfileLinksMenuBtn" type="button" aria-label="Adicionar link" aria-haspopup="menu" aria-expanded="false">+</button>
+                  <div class="profile-links-menu" id="profileLinksMenu" role="menu" hidden>
+                    <button type="button" data-profile-link-platform="steam">Steam</button>
+                    <button type="button" data-profile-link-platform="playstation">PSN</button>
+                    <button type="button" data-profile-link-platform="xbox">Xbox Account</button>
+                    <button type="button" data-profile-link-platform="discord">Discord</button>
+                    <button type="button" data-profile-link-platform="github">GitHub</button>
+                  </div>
+                </div>
+              </div>
+              <div class="profile-links-list" id="profileLinksGrid"></div>
+            </section>
+          </aside>
+          <div hidden>
+            <div id="statsGrid"></div>
+            <div id="profileGamesList"></div>
+            <div id="profileActivityList"></div>
+            <span id="profileCommunityCount">0</span>
+            <span id="postCount">0</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="publicProfilePage" data-page="public">
+        <div class="profile-layout profile-redesign public-profile-redesign">
+          <main class="profile-main profile-main-redesign profile-main-panel">
+            <section class="profile-hero panel public-profile-hero">
+              <div class="profile-hero-shade"></div>
+              <div class="profile-identity-panel">
+                <div class="avatar-frame profile-hero-avatar">
+                  <img id="publicAvatar" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=360&q=80" alt="Foto do perfil público">
+                  <span class="profile-online-dot" aria-hidden="true"></span>
+                </div>
+                <div class="profile-name-block">
+                  <h2><span id="publicName">Perfil público</span></h2>
+                  <p class="profile-inline-bio" id="publicBio">Carregando perfil...</p>
+                  <div class="profile-meta-row">
+                    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5Z"/></svg>Brasil</span>
+                    <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h2v2h6V2h2v2h3v18H4V4h3V2Zm11 8H6v10h12V10Z"/></svg><span id="publicJoinedDate">Entrou recentemente</span></span>
+                  </div>
+                </div>
+                <button type="button" aria-haspopup="dialog" aria-controls="levelProgressDialog" aria-label="Ver progressão de nível" class="profile-level-pill" id="publicLevelPill">
+                  <span class="profile-level-icon" id="publicLevelIcon" aria-hidden="true">1</span>
+                  <div class="profile-level-copy">
+                    <strong id="publicLevelText">Nível 1</strong>
+                    <small id="publicLevelXp">0 XP</small>
+                  </div>
+                </button>
+                <div class="profile-action-row public-profile-actions">
+                  <button class="profile-edit-button" id="publicEditProfileBtn" type="button" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16.6 10.8-10.8 3.4 3.4L7.4 20H4v-3.4ZM16 4.6l1.1-1.1a1.6 1.6 0 0 1 2.3 0l1.1 1.1a1.6 1.6 0 0 1 0 2.3L19.4 8 16 4.6Z"/></svg>
+                    Editar perfil
+                  </button>
+                  <button class="profile-edit-button follow-button" id="publicFollowBtn" type="button" hidden>Seguir</button>
+                  <div class="public-profile-more-wrap" id="publicProfileMoreWrap">
+                    <button class="profile-more-button" id="publicProfileMoreBtn" type="button" aria-label="Mais opções" aria-haspopup="menu" aria-expanded="false">...</button>
+                    <div class="public-profile-more-menu" id="publicProfileMoreMenu" role="menu" hidden>
+                      <button type="button" role="menuitem" data-public-profile-action="friend">Solicitar amizade</button>
+                      <button type="button" role="menuitem" data-public-profile-action="block">Bloquear</button>
+                      <button class="danger" type="button" role="menuitem" data-public-profile-action="report">Denunciar Conta</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="profile-stats">
+                  <span>Seguidores: <strong id="publicFollowerCount">0</strong></span>
+                  <span>Seguindo: <strong id="publicFollowingCount">0</strong></span>
+                </div>
+              </div>
+            </section>
+
+            <nav class="profile-tabs" aria-label="Navegação do perfil público">
+              <button class="active" type="button" data-public-profile-tab="posts">Posts</button>
+              <button type="button" data-public-profile-tab="reposts">Repost</button>
+              <button type="button" data-public-profile-tab="media">Mídia</button>
+              <button type="button" data-public-profile-tab="likes">Curtidas</button>
+              <button type="button" data-public-profile-tab="saved" data-public-profile-owner-only hidden>Salvos</button>
+              <button type="button" data-public-profile-tab="badgers">Badgers</button>
+            </nav>
+
+            <section class="panel profile-feed-panel">
+              <div class="profile-posts-list" id="publicRecentPosts"></div>
+            </section>
+          </main>
+          <aside class="profile-right-column">
+            <section class="panel profile-side-card">
+              <div class="profile-panel-heading">
+                <h3>Comunidades</h3>
+                <button type="button">Ver todas</button>
+              </div>
+              <div class="profile-favorite-communities" id="publicPlatformGrid"></div>
+            </section>
+
+            <section class="panel profile-side-card profile-links-card">
+              <div class="profile-panel-heading">
+                <h3>Links</h3>
+              </div>
+              <div class="profile-links-list" id="publicLinksGrid"></div>
+            </section>
+            <div hidden>
+              <div id="publicStatsGrid"></div>
+              <div id="publicGamesList"></div>
+              <div id="publicActivityList"></div>
+              <span id="publicPostCount">0</span>
+              <span id="publicCommunityCount">0</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="communityProfilePage" data-page="community-profile">
+        <div class="community-profile-view">
+          <section class="community-profile-hero" id="communityProfileHero">
+            <div class="community-profile-hero-overlay"></div>
+            <div class="community-profile-identity">
+              <div class="community-profile-avatar">
+                <span id="communityProfileMark">LC</span>
+              </div>
+              <div class="community-profile-copy">
+                <div class="community-profile-name-row">
+                  <h1 id="communityProfileName">Comunidade</h1>
+                  <span class="community-profile-verified" aria-label="Comunidade verificada">◆</span>
+                </div>
+                <p class="community-profile-subline">
+                  <span>Comunidade</span>
+                  <i aria-hidden="true"></i>
+                  <span id="communityProfileOnlineCount">0 membro online</span>
+                </p>
+                <div class="community-tags community-profile-tags" id="communityProfileTags"></div>
+              </div>
+            </div>
+            <div class="community-profile-actions">
+              <button class="community-profile-share" id="communityProfileShareBtn" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 16.1c-.8 0-1.5.3-2 .8L8.9 12.8a3.4 3.4 0 0 0 0-1.6L16 7.1a3 3 0 1 0-1-1.8L7.9 9.4a3 3 0 1 0 0 5.2l7.1 4.1A3 3 0 1 0 18 16.1Z"/></svg>
+                Compartilhar
+              </button>
+              <button class="community-profile-join" id="communityProfileActionBtn" type="button" hidden>Entrar</button>
+              <button class="community-profile-more" id="communityProfileMoreBtn" type="button" aria-label="Mais opções">...</button>
+            </div>
+            <div class="community-profile-stats">
+              <span><strong id="communityProfileMembersCount">0</strong>Membros</span>
+              <span><strong id="communityProfileOnlineStat">0</strong>Online</span>
+              <span><strong id="communityProfilePostsCount">0</strong>Posts</span>
+              <span><small>Criada em</small><strong id="communityProfileCreatedAt">--</strong></span>
+            </div>
+          </section>
+
+          <nav class="community-profile-tabs" aria-label="Navegação da comunidade">
+            <button class="active" type="button" data-community-profile-tab="overview">Visão geral</button>
+            <button type="button" data-community-profile-tab="posts">Posts</button>
+            <button type="button" data-community-profile-tab="forum">Fórum</button>
+            <button type="button" data-community-profile-tab="members">Membros</button>
+            <button type="button" id="communityRolesTabBtn" data-community-profile-tab="roles" hidden>Cargos</button>
+          </nav>
+
+          <div class="community-profile-layout">
+            <main class="community-profile-main">
+              <section class="community-profile-panel community-profile-tab-panel active" data-community-profile-panel="overview">
+                <div class="community-profile-panel-head">
+                  <h2>Regras da comunidade</h2>
+                </div>
+                <div class="community-rules-list" id="communityRulesOverview"></div>
+              </section>
+
+              <section class="community-profile-panel community-profile-tab-panel" data-community-profile-panel="members">
+                <div class="community-profile-panel-head">
+                  <h2>Membros</h2>
+                  <span id="communityProfileMembersSummary">0 participantes</span>
+                </div>
+                <div class="community-profile-members" id="communityProfileMembers"></div>
+              </section>
+
+              <section class="community-profile-panel community-profile-tab-panel community-forum-panel" data-community-profile-panel="forum">
+                <div class="community-profile-panel-head">
+                  <div>
+                    <h2>Fórum</h2>
+                    <p>Crie tópicos para discutir dúvidas, ideias e assuntos da comunidade.</p>
+                  </div>
+                  <button class="primary-button" id="communityForumNewTopicBtn" type="button">Novo tópico</button>
+                </div>
+                <form class="community-forum-compose" id="communityForumComposeForm" hidden>
+                  <select id="communityForumTagSelect" aria-label="Tag do tópico">
+                    <option value="Ajuda">Ajuda</option>
+                    <option value="Bug">Bug</option>
+                    <option value="Tutorial">Tutorial</option>
+                    <option value="Duvida">Dúvida</option>
+                    <option value="Sugestao">Sugestão</option>
+                    <option value="Discussao">Discussão</option>
+                    <option value="Aviso">Aviso</option>
+                  </select>
+                  <input type="text" id="communityForumTitleInput" placeholder="Título do tópico" maxlength="90">
+                  <textarea id="communityForumBodyInput" rows="4" placeholder="Escreva o assunto que você quer discutir..."></textarea>
+                  <div class="community-forum-media-preview" id="communityForumMediaPreview" hidden>
+                    <img id="communityForumMediaPreviewImg" alt="Prévia do anexo" hidden>
+                    <video id="communityForumMediaPreviewVideo" muted playsinline controls hidden></video>
+                    <button type="button" id="communityForumRemoveMediaBtn" aria-label="Remover anexo">x</button>
+                  </div>
+                  <div>
+                    <button class="secondary-button" id="communityForumAttachMediaBtn" type="button">Anexar imagem/vídeo</button>
+                    <button class="secondary-button" id="communityForumCancelTopicBtn" type="button">Cancelar</button>
+                    <button class="primary-button" type="submit">Criar tópico</button>
+                  </div>
+                  <input type="file" id="communityForumMediaInput" accept="image/*,video/mp4,video/webm" hidden>
+                </form>
+                <label class="forum-sort-control">Ordenar tópicos<select id="communityForumSort"><option value="recent">Mais recentes</option><option value="ups">Mais UPs</option><option value="comments">Mais comentários</option></select></label>
+                <div class="community-forum-list" id="communityForumList"></div>
+                <article class="community-forum-topic-detail" id="communityForumTopicDetail" hidden></article>
+              </section>
+
+              <section class="community-profile-panel community-profile-tab-panel" id="communityManagePanel" data-community-profile-panel="roles" hidden>
+                <div class="community-profile-panel-head">
+                  <div>
+                    <h2>Gerenciar comunidade</h2>
+                    <p>Privacidade, regras, pedidos e cargos.</p>
+                  </div>
+                </div>
+                <form class="community-manage-form" id="communityManageForm">
+                  <select id="communityJoinModeSelect" aria-label="Modo de entrada">
+                    <option value="open">Entrada livre</option>
+                    <option value="approval">Entrada por aprovação</option>
+                  </select>
+                  <select id="communityPostModeSelect" aria-label="Quem pode postar">
+                    <option value="members">Membros podem criar posts</option>
+                    <option value="admins">Apenas admins e moderadores criam posts</option>
+                  </select>
+                  <textarea id="communityRulesInput" rows="4" placeholder="Uma regra por linha"></textarea>
+                  <button class="primary-button" type="submit">Salvar configurações</button>
+                </form>
+                <div class="community-manage-columns">
+                  <div>
+                    <h3>Pedidos de entrada</h3>
+                    <div id="communityPendingList" class="community-manage-list"></div>
+                  </div>
+                  <div>
+                    <h3>Cargos dos membros</h3>
+                    <div id="communityRolesList" class="community-manage-list"></div>
+                  </div>
+                </div>
+              </section>
+
+              <section class="community-profile-panel community-profile-tab-panel community-profile-posts-panel active" data-community-profile-panel="posts">
+                <div class="community-profile-panel-head">
+                  <h2>Posts recentes</h2>
+                  <button type="button" data-community-profile-tab-link="posts">Ver todos os posts</button>
+                </div>
+                <section class="composer panel community-profile-composer" id="communityProfileComposer" hidden>
+                  <div class="post-image-preview" id="communityPostImagePreview" hidden>
+                    <img id="communityPostImagePreviewImg" alt="Previa da imagem selecionada">
+                    <button type="button" id="removeCommunityPostImageBtn" aria-label="Remover imagem">x</button>
+                  </div>
+                  <div class="composer-input-row">
+                    <span class="composer-avatar" id="communityProfileComposerAvatar" aria-hidden="true"></span>
+                    <textarea id="communityProfilePostInput" rows="2" placeholder="Compartilhe uma vitória ou clipe..."></textarea>
+                  </div>
+                  <div class="composer-actions">
+                    <div class="post-image-picker">
+                      <button class="image-upload-button" id="chooseCommunityPostImageBtn" type="button" aria-label="Selecionar imagem">
+                        <span class="image-upload-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24"><path d="M5 5h10a3 3 0 0 1 3 3v10H8a3 3 0 0 1-3-3V5Zm3 12h8v-2.2l-2.3-2.3-2.5 2.8-1.4-1.4L8 16v1Zm9-10H7v8.2l2.8-3.1 1.3 1.3 2.5-2.8 3.4 3.4V7Zm2 2h1a2 2 0 0 1 2 2v10H11a2 2 0 0 1-2-2v-1h10V9Z"/></svg>
+                        </span>
+                        <span>Imagem</span>
+                      </button>
+                      <button class="image-upload-button" id="chooseCommunityPostVideoBtn" type="button" aria-label="Selecionar video">
+                        <span class="image-upload-icon" aria-hidden="true">
+                          <svg viewBox="0 0 24 24"><path d="M5 5h10a3 3 0 0 1 3 3v1.1l3.5-2.1v10l-3.5-2.1V16a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H5Zm13 4.4v1.2l1.5.9v-3l-1.5.9Z"/></svg>
+                        </span>
+                        <span>Video</span>
+                      </button>
+                      
+                      <input type="file" id="communityPostImageInput" accept="image/*">
+                    </div>
+                    <div class="composer-submit">
+                      <span id="communityProfileComposerHint">0/220</span>
+                      <button class="primary-button" id="communityProfilePostButton" type="button">Publicar</button>
+                    </div>
+                  </div>
+                </section>
+                <div class="feed-list" id="communityProfilePosts"></div>
+              </section>
+            </main>
+
+            <aside class="community-profile-sidebar">
+              <section class="community-profile-side-card">
+                <h2>Sobre a comunidade</h2>
+                <p id="communityProfileDescription">Carregando comunidade...</p>
+                <dl>
+                  <div>
+                    <dt>Criada por</dt>
+                    <dd id="communityProfileOwner">LobbyChat</dd>
+                  </div>
+                  <div>
+                    <dt>Criada em</dt>
+                    <dd id="communityProfileCreatedAtSide">--</dd>
+                  </div>
+                  <div>
+                    <dt>Idioma</dt>
+                    <dd>Português</dd>
+                  </div>
+                  <div>
+                    <dt>Privacidade</dt>
+                    <dd id="communityProfilePrivacy">Entrada livre</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <section class="community-profile-side-card">
+                <div class="community-profile-side-head">
+                  <h2>Membros online</h2>
+                  <button type="button" data-community-profile-tab-link="members">Ver todos</button>
+                </div>
+                <div class="community-profile-online-list" id="communityProfileOnlineMembers"></div>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="feedPage" data-page="feed">
+        <div class="feed-area-tabs" aria-label="Áreas do feed"><button type="button" data-route="feed" aria-pressed="true">Feed</button><button type="button" data-route="players" aria-pressed="false">Lobby Party</button></div>
+        <div class="feed-layout">
+          <div class="feed-main">
+            
+            <section class="panel feed-search-panel">
+              <form class="feed-search-form" id="feedSearchForm">
+                <span class="feed-search-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm9.7 12.3a1 1 0 0 1 0 1.4l-.5.5a1 1 0 0 1-1.4 0l-3.3-3.3a1 1 0 0 1 1.4-1.4l3.8 3.8Z"/></svg>
+                </span>
+                <input type="search" id="feedSearchInput" placeholder="Pesquisar no LobbyChat">
+              </form>
+              <div class="feed-search-results" id="feedSearchResults" hidden></div>
+              <div class="feed-filter-bar" id="feedFilterBar" aria-label="Filtros do feed" hidden>
+                <div class="feed-filter-tabs">
+                  <button class="feed-filter-tab active" type="button" data-feed-filter="for-you">Para você</button>
+                  <button class="feed-filter-tab" type="button" data-feed-filter="following">Seguindo</button>
+                  <button class="feed-filter-tab" type="button" data-feed-filter="friends">Amigos</button>
+                  <button class="feed-filter-tab" type="button" data-feed-filter="discover">Descobrir</button>
+                </div>
+                <div class="feed-sort-menu" id="feedSortMenu">
+                  <button class="feed-sort-trigger" id="feedSortTrigger" type="button" aria-haspopup="menu" aria-expanded="false">
+                    <span id="feedSortLabel">Mais recentes</span>
+                    <span aria-hidden="true">⌄</span>
+                  </button>
+                  <div class="feed-sort-popover" id="feedSortPopover" role="menu" hidden>
+                    <button type="button" role="menuitemradio" data-feed-sort="recent" aria-checked="true">Mais recentes</button>
+                    <button type="button" role="menuitemradio" data-feed-sort="popular" aria-checked="false">Mais curtidos</button>
+                    <button type="button" role="menuitemradio" data-feed-sort="commented" aria-checked="false">Mais comentados</button>
+                  </div>
+                </div>
+              </div>
+            </section>
+            <section class="composer panel">
+              <div id="postMediaSelection" class="composer-media-selection"></div>
+              <div class="post-image-preview" id="postImagePreview" hidden>
+                <img id="postImagePreviewImg" alt="Previa da imagem selecionada">
+                <video id="postVideoPreview" controls muted playsinline hidden></video>
+                <button type="button" id="removePostImageBtn" aria-label="Remover imagem">x</button>
+              </div>
+              <div class="composer-input-row">
+                <span class="composer-avatar" id="composerAvatar" aria-hidden="true"></span>
+                <textarea id="postInput" rows="2" placeholder="Compartilhe uma vitória ou clipe..."></textarea>
+              </div>
+              <div class="composer-actions">
+                <div class="post-image-picker">
+                  <button class="image-upload-button" id="choosePostImageBtn" type="button" aria-label="Selecionar imagem">
+                    <span class="image-upload-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M5 5h10a3 3 0 0 1 3 3v10H8a3 3 0 0 1-3-3V5Zm3 12h8v-2.2l-2.3-2.3-2.5 2.8-1.4-1.4L8 16v1Zm9-10H7v8.2l2.8-3.1 1.3 1.3 2.5-2.8 3.4 3.4V7Zm2 2h1a2 2 0 0 1 2 2v10H11a2 2 0 0 1-2-2v-1h10V9Z"/></svg>
+                    </span>
+                    <span>Imagem</span>
+                  </button>
+                  <button class="image-upload-button" id="choosePostVideoBtn" type="button" aria-label="Selecionar video">
+                    <span class="image-upload-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24"><path d="M5 5h10a3 3 0 0 1 3 3v1.1l3.5-2.1v10l-3.5-2.1V16a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H5Zm13 4.4v1.2l1.5.9v-3l-1.5.9Z"/></svg>
+                    </span>
+                    <span>Video</span>
+                  </button>
+                  
+                  <input type="file" id="postImageInput" accept="image/png,image/jpeg,image/webp,image/gif,video/mp4,video/webm" multiple>
+                  <input type="file" id="postVideoInput" accept="video/mp4,video/webm" multiple>
+                </div>
+                <div class="composer-submit">
+                  <span id="composerHint">0/220</span>
+                  <button class="primary-button" id="postButton" type="button">Publicar</button>
+                </div>
+              </div>
+            </section>
+            <div id="feedList" class="feed-list"></div>
+          </div>
+
+          <aside class="right-rail">
+            <section class="panel notifications-panel">
+              <div class="section-heading notifications-heading">
+                <div>
+                  <h2>Notificações</h2>
+                </div>
+                <button class="ghost-button mark-read-button" id="markNotificationsReadBtn" type="button">Ver todos</button>
+              </div>
+              <div class="notifications-list" id="notificationsList"></div>
+            </section>
+
+            <section class="panel social-panel">
+              <div class="section-heading social-panel-heading">
+                <h2>Encontrar jogadores</h2>
+                <button class="social-see-all" type="button">Ver todos</button>
+              </div>
+              <form class="player-search" id="playerSearchForm">
+                <input type="search" id="playerSearchInput" placeholder="Buscar por gamer tag, @user ou email">
+                <button class="primary-button" type="submit">Buscar</button>
+              </form>
+              <div id="playerSearchResults" class="friends-list"></div>
+            </section>
+            <section class="panel social-panel">
+              <div class="section-heading social-panel-heading friend-request-heading">
+                <h2>Solicitações de amizade</h2>
+                <button class="social-see-all" type="button">Ver todos</button>
+              </div>
+              <div id="friendRequestsList" class="friends-list social-list"></div>
+            </section>
+            <section class="panel friends-panel">
+              <div class="section-heading">
+                <h2>Amigos online</h2>
+                <p>Convide para party ou mande mensagem.</p>
+              </div>
+              <div id="friendsList" class="friends-list"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="playersPage" data-page="players"><div class="feed-area-tabs" aria-label="Áreas do feed"><button type="button" data-route="feed" aria-pressed="false">Feed</button><button type="button" data-route="players" aria-pressed="true">Lobby Party</button></div><div class="players-main"><header class="players-heading"><div><p class="quiz-eyebrow">REÚNA SUA PARTY</p><div class="party-title"><h1>Lobby Party</h1><img src="/assets/players/lobby-party-ghosts-v1.webp" alt="Fantasmas jogando videogame juntos" width="320" height="200"></div><p>Encontre companhia para sua próxima partida.</p></div><button type="button" class="primary-button" data-open-players>Procurar Jogadores</button></header><div class="players-filters"><label>Jogo<input id="playersGameFilter" type="search" placeholder="Buscar jogo..."></label><label>Plataforma<select id="playersPlatformFilter"><option value="">Todas</option></select></label><label>Estilo<select id="playersStyleFilter"><option value="">Todos</option><option>Casual</option><option>Competitivo</option></select></label><label>Mostrar<select id="playersStatusFilter"><option value="open">Com vagas</option><option value="mine">Minhas buscas</option><option value="participating">Minhas participações</option><option value="all">Todas</option></select></label><button type="button" class="secondary-button" id="playersRefresh">Atualizar</button></div><p id="playersMessage" role="status" aria-live="polite"></p><div id="playersList" class="players-list"></div></div></section>
+      <dialog id="partyChatDialog" class="party-chat-dialog" aria-labelledby="partyChatTitle"><header><div><h2 id="partyChatTitle">Conversa da Party</h2><p id="partyChatParticipants"></p></div><button id="partyChatClose" type="button" aria-label="Fechar conversa">×</button></header><div id="partyChatFeedback" role="status" aria-live="polite"></div><button id="partyChatOlder" class="secondary-button" type="button" hidden>Carregar mensagens anteriores</button><div id="partyChatMessages" class="party-chat-messages" role="log" aria-label="Mensagens da Party"></div><div id="partyChatEmojiMenu" class="party-chat-emojis" aria-label="Emojis da sua coleção" hidden></div><form id="partyChatForm"><button id="partyChatEmojiToggle" type="button" aria-label="Escolher emoji" aria-expanded="false">☺</button><label for="partyChatText" class="sr-only">Mensagem para a Party</label><textarea id="partyChatText" maxlength="1000" rows="2" placeholder="Combine sua partida com a Party…" required></textarea><button class="primary-button" type="submit">Enviar</button></form></dialog>
+      <dialog id="playersDialog" class="players-dialog"><header class="players-heading"><h2>Procurar Jogadores</h2><button type="button" id="playersClose" aria-label="Fechar">×</button></header><form id="playersForm" class="admin-badge-form"><label>Jogo<select name="game" required><option value="">Selecione um jogo</option><option>Valorant</option><option>Counter-Strike 2</option><option>Fortnite</option><option>Minecraft</option><option>Brawlhalla</option><option>League of Legends</option><option>Rocket League</option><option>Roblox</option></select></label><div class="admin-badge-fields"><label>Plataforma<select name="platform"><option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo Switch</option><option>Mobile</option><option>Crossplay</option></select></label><label>Estilo<select name="style"><option>Casual</option><option>Competitivo</option></select></label><label>Data e horário local<input name="startsAt" type="datetime-local" required></label><label class="players-expirable"><input name="expirable" type="checkbox" checked>Convite com período definido</label><div id="playersInviteDates" class="admin-badge-fields"><label>Início do convite · horário local<input name="inviteStartAt" type="datetime-local" required></label><label>Término do convite · horário local<input name="expiresAt" type="datetime-local" required></label></div><label>Entrada no grupo<select name="visibility"><option value="open">Aberto · entrada direta</option><option value="private">Privado · aprovação do dono</option></select></label><label>Vagas para outros jogadores<input name="slots" type="number" min="1" max="20" value="2" required></label><label>Uso de microfone<select name="microphone"><option value="false">Opcional</option><option value="true">Obrigatório</option></select></label></div><label>Detalhes<textarea name="description" rows="3" maxlength="1000" placeholder="Modo, nível, requisitos e como combinar a partida..."></textarea></label><p id="playersFormMessage" role="alert"></p><button type="submit" class="primary-button">Publicar busca</button><small>A busca aparece em Lobby Party. As vagas não incluem você e sem período definido, o convite fica disponível até você encerrá-lo.</small></form></dialog>
+
+      <section class="page" id="notificationsPage" data-page="notifications">
+        <div class="notifications-page-shell">
+          <main class="notifications-page-main panel">
+            <header class="notifications-page-header">
+              <h1>Notificações</h1>
+              <div class="notifications-header-actions">
+                <button class="notifications-mark-all" type="button" id="notificationsMarkAllBtn">
+                  <span aria-hidden="true">✓</span>
+                  Marcar todas como lidas
+                </button>
+              </div>
+            </header>
+
+            <div class="notifications-page-list" id="notificationsPageList"></div>
+            <button class="notifications-load-more" type="button" id="notificationsLoadMoreBtn">Carregar mais <span aria-hidden="true">↓</span></button>
+          </main>
+
+          <aside class="notifications-filter-panel panel">
+            <section>
+              <h2>Filtros</h2>
+              <div class="notifications-filter-list">
+                <button class="active" type="button" data-notification-filter="all">Todas as notificações <span>✓</span></button>
+                <button type="button" data-notification-filter="mentions">Menções <span></span></button>
+                <button type="button" data-notification-filter="interactions">Interações <span></span></button>
+                <button type="button" data-notification-filter="friendships">Solicitações de amizade <span></span></button>
+                <button type="button" data-notification-filter="system">Sistema <span></span></button>
+              </div>
+            </section>
+
+            <section class="notifications-settings-section">
+              <h2>Configurações</h2>
+              <button type="button" data-notification-setting="push">
+                <span>♧</span>
+                <strong>Notificações push</strong>
+                <small>Ativadas</small>
+                <em>›</em>
+              </button>
+              <button type="button" data-notification-setting="email">
+                <span>✉</span>
+                <strong>Notificações por e-mail</strong>
+                <small>Desativadas</small>
+                <em>›</em>
+              </button>
+              <button type="button" data-notification-setting="sound">
+                <span>♧</span>
+                <strong>Sons</strong>
+                <small>Ativados</small>
+                <em>›</em>
+              </button>
+            </section>
+
+            <a class="notifications-help-card" href="#help" data-route="help">
+              <span>?</span>
+              <div>
+                <strong>Precisa de ajuda?</strong>
+                <small>Acesse a Central de Ajuda ↗</small>
+              </div>
+            </a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="helpPage" data-page="help" aria-label="Central de Ajuda">
+        <div class="help-center"><a href="#notifications" data-route="notifications">← Voltar às notificações</a><h1>Central de Ajuda</h1><p>Encontre respostas sobre sua conta e os recursos da LobbyChat.</p>
+        <label class="help-search">Buscar uma dúvida<input id="helpSearch" type="search" placeholder="Ex.: quiz, notificações, anúncio"></label>
+        <div id="helpFaq"></div><p id="helpEmpty" hidden>Nenhuma resposta encontrada. Envie sua dúvida abaixo.</p>
+        <section class="admin-card"><h2>Fale com a equipe</h2><p>Descreva o que aconteceu. Responderemos pelo e-mail informado. Não envie senhas, tokens ou dados de cartão.</p>
+        <form id="helpForm" class="admin-badge-form"><label>E-mail para resposta<input name="email" type="email" required maxlength="254" autocomplete="email"></label><label>Assunto<input name="subject" required maxlength="120"></label><label>Sua dúvida<textarea name="message" required minlength="10" maxlength="4000" rows="5"></textarea></label><p id="helpMessage" role="status" aria-live="polite"></p><button class="primary-button" type="submit">Enviar dúvida</button></form></section></div>
+      </section>
+
+      <section class="page" id="friendsPage" data-page="friends">
+        <div class="friends-page-layout">
+          <main class="friends-page-main panel">
+            <header class="friends-page-header">
+              <div>
+                <h1>Amigos</h1>
+              </div>
+              <form class="friends-page-search" id="friendsPageSearchForm">
+                <label>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm9.7 12.3a1 1 0 0 1 0 1.4l-.5.5a1 1 0 0 1-1.4 0l-3.3-3.3a1 1 0 0 1 1.4-1.4l3.8 3.8Z"/></svg>
+                  <input type="search" id="friendsPageSearchInput" placeholder="Buscar amigos...">
+                </label>
+                <button class="friends-add-icon" type="submit" aria-label="Buscar jogador">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm0 2c-3.4 0-6 1.8-6 4.2 0 .7.5 1.3 1.3 1.3h9.4c.8 0 1.3-.6 1.3-1.3 0-2.4-2.6-4.2-6-4.2ZM5 10V7H2V5h3V2h2v3h3v2H7v3H5Z"/></svg>
+                </button>
+              </form>
+            </header>
+
+            <div class="friends-tabs" role="tablist">
+              <button class="active" type="button" data-friends-tab="all">Todos</button>
+              <button type="button" data-friends-tab="online">Online</button>
+              <button type="button" data-friends-tab="requests">Solicitações</button>
+              <button type="button" data-friends-tab="suggestions">Sugestões</button>
+              <button type="button" data-friends-tab="blocked">Bloqueados</button>
+            </div>
+
+            <section class="friends-online-strip">
+              <h2>Online agora <span>•</span> <strong id="friendsPageOnlineCount">0</strong></h2>
+              <div class="friends-online-grid" id="friendsPageOnlineList"></div>
+            </section>
+
+            <section class="friends-list-section">
+              <div class="friends-list-heading">
+                <h2 id="friendsPageListTitle">Todos os amigos <span>•</span> <strong id="friendsPageTotalCount">0</strong></h2>
+                <div class="friends-list-tools">
+                  <select id="friendsPageSortSelect" aria-label="Ordenar amigos">
+                    <option value="name">Ordenar: Nome (A-Z)</option>
+                    <option value="online">Ordenar: Online primeiro</option>
+                  </select>
+                  <button class="friends-view-button active" type="button" aria-label="Visualização em cards">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg>
+                  </button>
+                  <button class="friends-view-button" type="button" aria-label="Visualização em lista">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h3v3H4V6Zm5 0h11v3H9V6ZM4 11h3v3H4v-3Zm5 0h11v3H9v-3ZM4 16h3v3H4v-3Zm5 0h11v3H9v-3Z"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="friends-directory-list" id="friendsPageList"></div>
+              <button class="friends-load-more" type="button" id="friendsPageLoadMoreBtn">Carregar mais <span aria-hidden="true">↓</span></button>
+            </section>
+          </main>
+
+          <aside class="friends-page-side">
+            <section class="panel friends-side-card friends-discovery-card">
+              <div class="friends-side-heading">
+                <h2>Encontrar jogadores</h2>
+              </div>
+              <form class="player-search friends-page-player-search" id="friendsPlayerSearchForm">
+                <input type="search" id="friendsPlayerSearchInput" placeholder="Buscar por gamer tag, @user ou email">
+                <button class="primary-button" type="submit">Buscar</button>
+              </form>
+              <div id="friendsPlayerSearchResults" class="friends-list"></div>
+            </section>
+
+            <section class="panel friends-side-card">
+              <div class="friends-side-heading">
+                <h2>Solicitações de amizade</h2>
+                <span id="friendsPageRequestBadge">0</span>
+              </div>
+              <div class="friends-request-list" id="friendsPageRequests"></div>
+            </section>
+
+            <section class="panel friends-side-card">
+              <div class="friends-side-heading">
+                <h2>Sugestões para você</h2>
+                <button type="button" id="friendsPageRefreshSuggestionsBtn">Ver todas</button>
+              </div>
+              <div class="friends-suggestion-list" id="friendsPageSuggestions"></div>
+            </section>
+
+            <section class="panel friends-side-card friends-summary-card">
+              <h2>Seus amigos</h2>
+              <div class="friends-summary-grid">
+                <article>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.8 11.5a3.8 3.8 0 1 1 0-7.5 3.8 3.8 0 0 1 0 7.5Zm0 1.8c3.6 0 6.5 2 6.5 4.5 0 .7-.5 1.2-1.2 1.2H3.5c-.7 0-1.2-.5-1.2-1.2 0-2.5 2.9-4.5 6.5-4.5Zm7.4-1.1a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4Zm0 1.7c3 0 5.5 1.7 5.5 3.8 0 .6-.5 1.1-1.1 1.1h-3.7c.1-.3.2-.7.2-1.1 0-1.5-.8-2.8-2.1-3.8h1.2Z"/></svg>
+                  <strong id="friendsPageSummaryTotal">0</strong>
+                  <span>Amigos</span>
+                </article>
+                <article>
+                  <i aria-hidden="true"></i>
+                  <strong id="friendsPageSummaryOnline">0</strong>
+                  <span>Online agora</span>
+                </article>
+              </div>
+              <button class="friends-invite-button" type="button" id="friendsPageInviteBtn">
+                <span aria-hidden="true">▭</span>
+                Convidar amigos
+              </button>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="gamesPage" data-page="games" aria-label="Jogos">
+        <div id="gamesRoot"></div>
+      </section>
+      <section class="page" id="storePage" data-page="store">
+        <div class="store-layout">
+          <main class="store-main">
+            <header class="store-toolbar">
+              <label class="store-search" aria-label="Buscar na loja">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm9.7 12.3a1 1 0 0 1 0 1.4l-.5.5a1 1 0 0 1-1.4 0l-3.3-3.3a1 1 0 0 1 1.4-1.4l3.8 3.8Z"/></svg>
+                <input id="storeSearchInput" type="search" placeholder="Buscar na loja...">
+              </label>
+              <button class="store-cart-button" id="storeCartButton" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4ZM5.2 5 6 9h12.5l-1.2 5H8.1L6 3H2v2h3.2Z"/></svg>
+                Meu carrinho
+                <span id="storeCartCount">0</span>
+              </button>
+            </header>
+
+            <section class="store-hero panel" aria-label="Banner da loja"></section>
+
+            <nav class="store-tabs" aria-label="Categorias da loja">
+              <button class="active" type="button" data-store-category="all">Todos</button>
+              <button type="button" data-store-category="banners">Banners</button>
+              <button type="button" data-store-category="emojis">Emojis</button>
+              <button type="button" data-store-category="badges">Badges</button>
+              <button type="button" data-store-category="packs">Pacotes</button>
+            </nav>
+
+            <div class="store-sections" id="storeSections"></div>
+          </main>
+
+          <aside class="store-rail">
+            <section class="panel store-points-card">
+              <h2>Seus Lobbypoints</h2>
+              <div class="store-points-value">
+                <span class="lp-coin" aria-hidden="true"></span>
+                <strong id="storePointsBalance">0</strong>
+                <small>LP</small>
+              </div>
+              <button class="ghost-button full" type="button" id="storeHistoryButton">Ver histórico</button>
+            </section>
+
+            <section class="panel store-info-card">
+              <h2>O que são Lobbypoints?</h2>
+              <p>Lobbypoints (LP) são usados para comprar itens exclusivos na Loja e personalizar sua experiência no LobbyChat.</p>
+              <span class="store-info-watermark" aria-hidden="true"></span>
+            </section>
+
+            <section class="panel store-popular-card">
+              <div class="store-side-heading">
+                <h2>Mais populares</h2>
+                <button type="button" data-store-category-link="all">Ver todos</button>
+              </div>
+              <div class="store-popular-list" id="storePopularList"></div>
+            </section>
+
+            <section class="panel store-cart-panel" id="storeCartPanel">
+              <div class="store-side-heading">
+                <h2>Carrinho</h2>
+                <button type="button" id="storeClearCartButton">Limpar</button>
+              </div>
+              <div class="store-cart-list" id="storeCartList"></div>
+              <div class="store-cart-total">
+                <span>Total</span>
+                <strong><span id="storeCartTotal">0</span> LP</strong>
+              </div>
+              <button class="primary-button full" type="button" id="storeCheckoutButton">Comprar itens</button>
+            </section>
+
+            <section class="panel store-news-card">
+              <div>
+                <h2>Novos itens toda semana!</h2>
+                <p>Fique ligado para não perder novidades e ofertas exclusivas da Loja.</p>
+                <button class="ghost-button" type="button" data-store-category-link="packs">Ver novidades</button>
+              </div>
+              <img src="/assets/lobbychat-mascot.png" alt="">
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="messagesPage" data-page="messages">
+        <div class="messages-layout">
+          <aside class="messages-sidebar panel">
+            <div class="message-search-row">
+              <label class="message-search-box" aria-label="Buscar conversas">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm9.7 12.3a1 1 0 0 1 0 1.4l-.5.5a1 1 0 0 1-1.4 0l-3.3-3.3a1 1 0 0 1 1.4-1.4l3.8 3.8Z"/></svg>
+                <input type="search" id="messageSearchInput" placeholder="Buscar conversas...">
+              </label>
+              <button class="message-compose-button" type="button" aria-label="Nova mensagem">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18.1V21h2.9L18.7 10.2l-2.9-2.9L5 18.1ZM20.7 8.2a1 1 0 0 0 0-1.4l-3.5-3.5a1 1 0 0 0-1.4 0l-1.4 1.4 4.9 4.9 1.4-1.4Z"/></svg>
+              </button>
+            </div>
+            <div class="conversation-list" id="conversationList"></div>
+            <button class="messages-settings-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13.5a7.8 7.8 0 0 0 .1-1.5 7.8 7.8 0 0 0-.1-1.5l2-1.5-2-3.5-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2h-4l-.4 2.5A7.7 7.7 0 0 0 7 6L4.6 5 2.6 8.5l2 1.5a7.8 7.8 0 0 0-.1 1.5 7.8 7.8 0 0 0 .1 1.5l-2 1.5 2 3.5 2.4-1a7.7 7.7 0 0 0 2.6 1.5L10 22h4l.4-2.5A7.7 7.7 0 0 0 17 18l2.4 1 2-3.5-2-1.5ZM12 15.5A3.5 3.5 0 1 1 12 8a3.5 3.5 0 0 1 0 7.5Z"/></svg>
+              Configurações
+            </button>
+          </aside>
+
+          <section class="chat-window panel" id="chatWindow">
+            <div class="chat-header">
+              <div class="chat-title-block">
+                <strong id="chatName">LunaByte</strong>
+                <span id="chatStatus">Online agora</span>
+              </div>
+              <div class="chat-toolbar" aria-label="Ações da conversa">
+                <div id="conversationSearch" class="conversation-search" hidden><label><input id="conversationSearchInput" type="search" placeholder="Buscar na conversa…" aria-label="Buscar palavra na conversa"></label><span id="conversationSearchCount" role="status" aria-live="polite"></span><button type="button" data-chat-search-step="-1" aria-label="Resultado anterior">↑</button><button type="button" data-chat-search-step="1" aria-label="Próximo resultado">↓</button><button type="button" id="conversationSearchClose" aria-label="Fechar busca">×</button></div>
+                <button type="button" aria-label="Buscar na conversa"><svg viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm9.7 12.3a1 1 0 0 1 0 1.4l-.5.5a1 1 0 0 1-1.4 0l-3.3-3.3a1 1 0 0 1 1.4-1.4l3.8 3.8Z"/></svg></button>
+                <button type="button" aria-label="Chamada de voz"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.8 15.8 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.4a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.2 1l-2.2 2.2Z"/></svg></button>
+                <button type="button" aria-label="Chamada de vídeo"><svg viewBox="0 0 24 24"><path d="M4 6h10a3 3 0 0 1 3 3v.8l3.5-2.1v8.6L17 14.2V15a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3Zm0 2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H4Z"/></svg></button>
+                <button type="button" id="openChatDetailsBtn" aria-label="Mais opções"><span>...</span></button>
+              </div>
+            </div>
+            
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="official-chat-notice" id="officialChatNotice" role="status" hidden>Este é o canal oficial do LobbyChat. As mensagens são apenas comunicados; não é possível responder por aqui.</div>
+            <form class="chat-input" id="messageForm">
+              <div class="chat-reply-preview" id="chatReplyPreview" hidden>
+                <span><strong id="chatReplyAuthor"></strong><small id="chatReplyText"></small></span>
+                <button type="button" id="clearChatReplyBtn" aria-label="Cancelar resposta">×</button>
+              </div>
+              <div class="chat-image-preview" id="chatImagePreview" hidden>
+                <img id="chatImagePreviewImg" alt="Prévia da imagem do chat">
+                <button type="button" id="removeChatImageBtn" aria-label="Remover imagem">x</button>
+              </div>
+              <input type="file" id="chatImageInput" accept="image/*" hidden>
+              <button class="attachment-button chat-attachment-button" id="chatAttachBtn" type="button" aria-label="Enviar imagem">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 17.4 18 8a3.2 3.2 0 0 0-4.5-4.5L4.8 12.2a5 5 0 0 0 7 7l8.1-8.1a1 1 0 1 0-1.4-1.4l-8.1 8.1a3 3 0 0 1-4.2-4.2l8.7-8.7a1.2 1.2 0 1 1 1.7 1.7l-9.4 9.4a1 1 0 0 0 1.4 1.4Z"/></svg>
+              </button>
+              <div class="message-input-shell">
+                <input type="text" id="messageInput" placeholder="Digite uma mensagem privada...">
+                <button class="chat-emoji-button" id="chatEmojiButton" type="button" aria-label="Abrir emojis">☺</button>
+              </div>
+              <div class="chat-emoji-menu" id="chatEmojiMenu" hidden>
+                <div class="chat-emoji-grid" id="chatEmojiGrid"></div>
+              </div>
+              <button class="primary-button" type="submit">Enviar</button>
+            </form>
+          </section>
+
+          <aside class="chat-details-panel panel" id="chatDetailsPanel" hidden>
+            <button class="chat-details-close" id="closeChatDetailsBtn" type="button" aria-label="Fechar detalhes">×</button>
+            <div class="chat-details-scroll">
+            <div class="chat-profile-summary" id="chatDetailsSummary"></div>
+            <div class="chat-details-actions">
+              <button type="button" data-chat-detail="profile"><span>⌾</span>Perfil</button>
+              <button type="button" data-chat-detail="search"><span>⌕</span>Buscar</button>
+              <button type="button" data-chat-detail="mute"><span>♢</span><span data-mute-label>Silenciar</span></button>
+              <button type="button" data-chat-detail="more"><span>...</span>Mais</button>
+            </div>
+            <div id="chatMoreOptions" hidden><button type="button" data-chat-detail="read">Marcar como lida</button><button type="button" data-chat-detail="export">Exportar conversa (.txt)</button></div>
+            <section class="chat-info-card">
+              <h3>Sobre</h3>
+              <div id="chatDetailsAbout"></div>
+            </section>
+            <section class="chat-info-card">
+              <div class="chat-info-heading">
+                <h3>Mídia, links e arquivos</h3>
+                <span id="chatMediaCount">0</span>
+              </div>
+              <div class="chat-media-grid" id="chatMediaGrid"></div>
+            </section>
+            <section class="chat-info-card">
+              <h3>Configurações da conversa</h3>
+              <div class="chat-settings-list">
+                <button type="button" data-chat-detail="theme">
+                  <span class="setting-icon">◒</span>
+                  <strong>Tema</strong>
+                  <small>Padrão do sistema</small>
+                  <em>›</em>
+                </button>
+                <button type="button" data-chat-detail="mute">
+                  <span class="setting-icon">♧</span>
+                  <strong>Notificações</strong>
+                  <small>Ativadas</small>
+                  <em>›</em>
+                </button>
+                <button class="danger" type="button" data-chat-detail="block">
+                  <span class="setting-icon">⊘</span>
+                  <strong>Bloquear usuário</strong>
+                </button>
+              </div>
+            </section>
+                      </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="communitiesPage" data-page="communities">
+        <div class="communities-layout">
+          <div class="communities-main">
+            <section class="panel communities-toolbar">
+              <form class="community-search" id="communitySearchForm">
+                <span class="community-search-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Zm9.7 12.3a1 1 0 0 1 0 1.4l-.5.5a1 1 0 0 1-1.4 0l-3.3-3.3a1 1 0 0 1 1.4-1.4l3.8 3.8Z"/></svg>
+                </span>
+                <input type="search" id="communitySearchInput" placeholder="Pesquisar comunidades no LobbyChat">
+              </form>
+              <button class="community-create-toggle" id="communityCreateToggleBtn" type="button">
+                <span aria-hidden="true">+</span>
+                <span>Criar comunidade</span>
+              </button>
+            </section>
+
+            <section class="panel community-search-panel" id="communitySearchPanel" hidden>
+              <div class="community-search-panel-heading">
+                <span>Resultados para <strong id="communitySearchLabel"></strong></span>
+                <button class="community-search-clear" type="button" data-community-clear-search aria-label="Limpar pesquisa">×</button>
+              </div>
+              <div class="feed-search-results community-search-only-results">
+                <div class="feed-search-group">
+                  <h3>Comunidades</h3>
+                  <div id="communitySearchPanelResults"></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="communities-hero">
+              <div>
+                <h1>Encontre sua galera.<br>Crie, jogue e cresça junto.</h1>
+                <p>Participe de comunidades de games, compartilhe momentos e faça novas amizades.</p>
+                <div class="communities-hero-actions">
+                  <button class="community-hero-primary" type="button" data-community-scroll="featured">Explorar comunidades</button>
+                  <button class="community-hero-secondary" type="button" data-community-scroll="mine">Minhas comunidades</button>
+                </div>
+              </div>
+              <div class="communities-hero-art" aria-hidden="true">
+                <img src="/assets/communities-hero-art.png" alt="">
+              </div>
+            </section>
+
+            <section class="communities-section" id="communityFeaturedSection">
+              <div class="communities-section-heading">
+                <h2>Comunidades em destaque</h2>
+                <button type="button" data-community-clear-search>Ver todas</button>
+              </div>
+              <div class="community-featured-list" id="communitySearchResults"></div>
+              <button class="community-load-more" type="button" data-community-clear-search>Ver mais comunidades <span aria-hidden="true">⌄</span></button>
+            </section>
+
+            <section class="panel community-feed-panel">
+              <div class="section-heading community-feed-heading">
+                <div>
+                  <h2>Feed das comunidades</h2>
+                  <p>Acompanhe as postagens das comunidades em que você participa.</p>
+                </div>
+              </div>
+              <div class="community-feed" id="communityFeed"></div>
+            </section>
+          </div>
+
+          <aside class="communities-right">
+            <section class="panel community-side-panel" id="communityMinePanel">
+              <div class="communities-section-heading">
+                <h2>Minhas comunidades</h2>
+                <button type="button" data-community-scroll="mine">Ver todas</button>
+              </div>
+              <div class="community-side-list" id="joinedCommunities"></div>
+            </section>
+
+            <section class="panel community-side-panel">
+              <div class="communities-section-heading">
+                <h2>Recomendadas para você</h2>
+              </div>
+              <div class="community-side-list" id="suggestedCommunities"></div>
+            </section>
+
+            <section class="panel community-side-panel">
+              <div class="communities-section-heading">
+                <h2>Em alta</h2>
+                <button type="button" data-community-clear-search>Ver todas</button>
+              </div>
+              <div class="community-trending-list" id="communityTrendingList"></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <div class="modal-backdrop community-create-backdrop" id="communityCreatePanel" hidden>
+        <section class="modal-card community-create-panel" role="dialog" aria-modal="true" aria-labelledby="communityCreateTitle">
+          <div class="community-create-head">
+            <div class="community-create-title">
+              <span class="community-create-title-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 11a4 4 0 1 1 8 0v1h1.2A4.8 4.8 0 0 1 22 16.8V19a1 1 0 0 1-1 1h-6v-3.5a2.5 2.5 0 0 0-5 0V20H3a1 1 0 0 1-1-1v-2.2A4.8 4.8 0 0 1 6.8 12H8v-1Zm2.1-7.6a5.8 5.8 0 0 0-1.5 2.9 3 3 0 1 1 1.5-2.9Zm5.3 2.9a5.8 5.8 0 0 0-1.5-2.9 3 3 0 1 1 1.5 2.9Z"/></svg>
+              </span>
+              <h2 id="communityCreateTitle">Criar comunidade</h2>
+            </div>
+            <button class="community-create-close" id="communityCreateCloseBtn" type="button" aria-label="Fechar">×</button>
+          </div>
+          <form class="community-create-form" id="communityCreateForm">
+            <div class="community-create-steps" aria-label="Etapas da criação">
+              <button class="community-step-pill active" type="button" data-community-step-jump="1">
+                <span>1</span>
+                <strong>Informações básicas</strong>
+              </button>
+              <i aria-hidden="true"></i>
+              <button class="community-step-pill" type="button" data-community-step-jump="2">
+                <span>2</span>
+                <strong>Personalização</strong>
+              </button>
+              <i aria-hidden="true"></i>
+              <button class="community-step-pill" type="button" data-community-step-jump="3">
+                <span>3</span>
+                <strong>Configurações</strong>
+              </button>
+            </div>
+
+            <section class="community-create-step active" data-community-create-step="1">
+              <div class="community-step-copy">
+                <h3>Vamos começar! 👋</h3>
+                <p>Preencha as informações básicas da sua comunidade.</p>
+              </div>
+              <div class="community-create-grid">
+                <label class="community-field">
+                  <span>Nome da comunidade</span>
+                  <span class="community-input-wrap">
+                    <input type="text" id="communityNameInput" placeholder="Digite o nome da sua comunidade" maxlength="50" required>
+                    <small id="communityNameCounter">0/50</small>
+                  </span>
+                </label>
+                <label class="community-field">
+                  <span>Categoria</span>
+                  <span class="community-input-wrap community-select-wrap community-category-select" data-community-category-select>
+                    <input type="hidden" id="communityCategoryInput" required>
+                    <span class="community-category-button" id="communityCategoryButton" role="button" tabindex="0" aria-haspopup="listbox" aria-expanded="false">
+                      <span data-community-category-label>Selecione uma categoria</span>
+                    </span>
+                    <span class="community-category-menu" role="listbox" aria-label="Categoria da comunidade" hidden>
+                      <span role="option" tabindex="0" data-community-category-option="FPS">FPS</span>
+                      <span role="option" tabindex="0" data-community-category-option="Battle Royale">Battle Royale</span>
+                      <span role="option" tabindex="0" data-community-category-option="RPG">RPG</span>
+                      <span role="option" tabindex="0" data-community-category-option="MOBA">MOBA</span>
+                      <span role="option" tabindex="0" data-community-category-option="Indie">Indie</span>
+                      <span role="option" tabindex="0" data-community-category-option="Casual">Casual</span>
+                    </span>
+                  </span>
+                </label>
+                <label class="community-field community-field-wide">
+                  <span>Descrição</span>
+                  <span class="community-input-wrap community-textarea-wrap">
+                    <textarea id="communityDescriptionInput" placeholder="Conte para as pessoas sobre o propósito da sua comunidade" maxlength="300" required></textarea>
+                    <small id="communityDescriptionCounter">0/300</small>
+                  </span>
+                </label>
+              </div>
+              <div class="community-create-actions community-create-actions-right">
+                <button class="community-next-button" type="button" data-community-next>Próximo <span aria-hidden="true">→</span></button>
+              </div>
+            </section>
+
+            <section class="community-create-step" data-community-create-step="2">
+              <div class="community-step-copy">
+                <h3>Personalize sua comunidade</h3>
+                <p>Adicione imagens e tags para deixar sua comunidade com a sua cara.</p>
+              </div>
+              <div class="community-upload-grid">
+                <label class="community-upload-field">
+                  <span>Imagem da comunidade</span>
+                  <input type="file" id="communityImageInput" accept="image/png,image/jpeg" hidden>
+                  <button class="community-upload-box" type="button" data-community-upload="communityImageInput">
+                    <span class="community-upload-preview" id="communityImagePreview">
+                      <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h9v2H6v14h12v-8h2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm3 11 3.2-4 2.5 3 1.7-2.1L18 17H7v-1Zm11-13h2v3h3v2h-3v3h-2V8h-3V6h3V3Z"/></svg>
+                      <strong>Clique para adicionar uma imagem</strong>
+                      <small>Recomendado: 800x800px (JPG ou PNG)</small>
+                    </span>
+                  </button>
+                </label>
+                <label class="community-upload-field">
+                  <span>Banner da comunidade</span>
+                  <input type="file" id="communityBannerInput" accept="image/png,image/jpeg" hidden>
+                  <button class="community-upload-box community-banner-box" type="button" data-community-upload="communityBannerInput">
+                    <span class="community-upload-preview" id="communityBannerPreview">
+                      <svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h9v2H6v14h12v-8h2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm3 11 3.2-4 2.5 3 1.7-2.1L18 17H7v-1Zm11-13h2v3h3v2h-3v3h-2V8h-3V6h3V3Z"/></svg>
+                      <strong>Clique para adicionar um banner</strong>
+                      <small>Recomendado: 1920x480px (JPG ou PNG)</small>
+                    </span>
+                  </button>
+                  <em>O banner será exibido no topo da sua comunidade.</em>
+                </label>
+              </div>
+              <label class="community-field">
+                <span>Tag / Breve identificação <em>(opcional)</em></span>
+                <span class="community-input-wrap">
+                  <input type="text" id="communityTagsInput" placeholder="Ex: Devs, Estudantes, Gamers..." maxlength="20">
+                  <small id="communityTagsCounter">0/20</small>
+                </span>
+              </label>
+              <p class="community-create-hint">Use tags para ajudar as pessoas a encontrarem sua comunidade.</p>
+              <div class="community-create-actions">
+                <button class="community-back-button" type="button" data-community-prev><span aria-hidden="true">←</span> Voltar</button>
+                <button class="community-next-button" type="button" data-community-next>Próximo <span aria-hidden="true">→</span></button>
+              </div>
+            </section>
+
+            <section class="community-create-step" data-community-create-step="3">
+              <div class="community-step-copy">
+                <h3>Configurações da comunidade</h3>
+                <p>Defina como as pessoas entram e as regras iniciais do lobby.</p>
+              </div>
+              <div class="community-create-grid">
+                <label class="community-field">
+                  <span>Modo de entrada</span>
+                  <span class="community-input-wrap community-select-wrap">
+                    <select id="communityJoinModeInput" aria-label="Modo de entrada">
+                      <option value="open">Entrada livre</option>
+                      <option value="approval">Entrada por aprovação</option>
+                    </select>
+                  </span>
+                </label>
+                <label class="community-field">
+                  <span>Quem pode postar</span>
+                  <span class="community-input-wrap community-select-wrap">
+                    <select id="communityPostModeInput" aria-label="Quem pode postar">
+                      <option value="members">Membros podem criar posts</option>
+                      <option value="admins">Apenas admins e moderadores</option>
+                    </select>
+                  </span>
+                </label>
+                <label class="community-field">
+                  <span>Visibilidade</span>
+                  <span class="community-input-wrap community-select-wrap">
+                    <select id="communityVisibilityInput" aria-label="Visibilidade">
+                      <option value="public">Pública</option>
+                      <option value="listed">Listada apenas na busca</option>
+                    </select>
+                  </span>
+                </label>
+                <label class="community-field community-field-wide">
+                  <span>Regras da comunidade</span>
+                  <span class="community-input-wrap community-textarea-wrap">
+                    <textarea id="communityRulesCreateInput" placeholder="Regras da comunidade (uma por linha)" maxlength="300"></textarea>
+                  </span>
+                </label>
+              </div>
+              <div class="community-create-actions">
+                <button class="community-back-button" type="button" data-community-prev><span aria-hidden="true">←</span> Voltar</button>
+                <button class="community-next-button" type="submit">Criar comunidade <span aria-hidden="true">→</span></button>
+              </div>
+            </section>
+          </form>
+        </section>
+      </div>
+
+      <section class="page" id="adminPage" data-page="admin">
+        <div class="admin-shell">
+          <aside class="admin-sidebar-panel">
+            <a class="admin-brand" href="#admin" data-admin-section-link="dashboard">
+              <span>AD</span>
+              <strong>Painel Admin</strong>
+            </a>
+            <div class="admin-menu-group">
+              <small>Principal</small>
+              <button class="active" type="button" data-admin-section-link="dashboard">Dashboard</button>
+              <button type="button" data-admin-section-link="users">Usuarios</button>
+              <button type="button" data-admin-section-link="reports">Reports</button>
+              <button type="button" data-admin-section-link="activity">Logs de Atividade</button>
+            </div>
+            <div class="admin-menu-group">
+              <small>Gerenciamento</small>
+              <button type="button" data-admin-section-link="roles">Cargos</button>
+              <button type="button" data-admin-section-link="badges">Badgers</button>
+              <button type="button" data-admin-section-link="banners">Banners</button>
+              <button type="button" data-admin-section-link="packs">Pacotes</button>
+              <button type="button" data-admin-section-link="emojis">Emojis</button>
+              <button type="button" data-admin-section-link="arcade">LobbyArcade</button>
+              <button type="button" data-admin-section-link="permissions">Permissoes</button>
+              <button type="button" data-admin-section-link="bans">Banimentos</button>
+              <button type="button" data-admin-section-link="notices">Avisos</button>
+            </div>
+            <div class="admin-menu-group">
+              <small>Conteudo</small>
+              <button type="button" data-admin-section-link="posts">Posts</button>
+              <button type="button" data-admin-section-link="advertisers">Anunciantes</button>
+              <button type="button" data-admin-section-link="pages">Paginas</button>
+              <button type="button" data-admin-section-link="categories">Categorias</button>
+              <button type="button" data-admin-section-link="media">Midia</button>
+            </div>
+            <div class="admin-menu-group">
+              <small>Site</small>
+              <button type="button" data-admin-section-link="settings">Configuracoes</button>
+              <button type="button" data-admin-section-link="appearance">Aparencia</button>
+              <button type="button" data-admin-section-link="plugins">Plugins</button>
+              <button type="button" data-admin-section-link="seo">SEO</button>
+            </div>
+            <div class="admin-menu-group">
+              <small>Sistema</small>
+              <button type="button" data-admin-section-link="backup">Backup</button>
+              <button type="button" data-admin-section-link="server">Status do Servidor</button>
+              <button type="button" data-admin-section-link="maintenance">Manutencao</button>
+            </div>
+            <button class="admin-site-button" type="button" data-route="feed">Ver Site</button>
+            <div class="admin-sidebar-user">
+              <span class="admin-user-mini-avatar" id="adminSidebarAvatar"></span>
+              <div>
+                <strong id="adminSidebarName">Admin</strong>
+                <small>Administrador</small>
+              </div>
+            </div>
+          </aside>
+
+          <main class="admin-workspace">
+            <header class="admin-topbar">
+              <button class="admin-menu-toggle" type="button" aria-label="Menu">Menu</button>
+              <label class="admin-search">
+                <input id="adminGlobalSearchInput" type="search" aria-label="Busca global do admin">
+              </label>
+              <div class="admin-top-actions">
+                <!-- STAGING-PUBLISH-CONTROL-START -->
+                <button type="button" id="publishSiteButton" class="admin-top-publish-button" disabled>Publicar</button>
+                <!-- STAGING-PUBLISH-CONTROL-END -->
+                <div class="admin-top-user">
+                  <span class="admin-user-mini-avatar" id="adminTopAvatar"></span>
+                  <div>
+                    <strong id="adminTopName">Admin</strong>
+                    <small>Administrador</small>
+                  </div>
+                </div>
+              </div>
+            </header>
+
+            <section class="admin-section active" data-admin-section="dashboard">
+              <div class="admin-page-heading">
+                <div>
+                  <h2>Dashboard</h2>
+                  <p>Visao geral completa do painel de administracao</p>
+                </div>
+                <select class="admin-date-range" id="adminDateRange" aria-label="Periodo do dashboard">
+                  <option value="all">Todo tempo</option>
+                  <option value="30d" selected>1 mes</option>
+                  <option value="7d">1 semana</option>
+                  <option value="today">Hoje</option>
+                  <option value="180d">6 meses</option>
+                  <option value="365d">1 ano</option>
+                </select>
+              </div>
+              <div class="admin-metric-grid" id="adminStatsGrid"></div>
+              <div class="admin-dashboard-grid">
+                <section class="admin-card admin-card-wide">
+                  <div class="admin-card-head">
+                    <h3>Atividade dos Usuarios</h3>
+                    <select id="adminActivityRange"><option>Mesmo periodo do dashboard</option></select>
+                  </div>
+                  <div class="admin-activity-chart" id="adminActivityChart"></div>
+                </section>
+                <section class="admin-card">
+                  <div class="admin-card-head"><h3>Usuarios Recentes</h3><button type="button" data-admin-section-link="users">Ver todos</button></div>
+                  <div class="admin-compact-list" id="adminRecentUsers"></div>
+                </section>
+                <section class="admin-card">
+                  <div class="admin-card-head"><h3>Acoes Rapidas</h3></div>
+                  <div class="admin-quick-actions">
+                    <button type="button" data-admin-section-link="posts">Novo Post</button>
+                    <button type="button" data-admin-section-link="users">Novo Usuario</button>
+                    <button type="button" data-admin-section-link="roles">Novo Cargo</button>
+                    <button type="button" data-admin-section-link="reports">Ver Reports</button>
+                    <button type="button" data-admin-section-link="bans">Ver Banimentos</button>
+                    <button type="button" data-admin-section-link="settings">Configuracoes do Site</button>
+                  </div>
+                </section>
+                <section class="admin-card admin-card-wide">
+                  <div class="admin-card-head"><h3>Reports Pendentes</h3><button type="button" data-admin-section-link="reports">Ver todos</button></div>
+                  <div class="admin-reports-list" id="adminReportsList"></div>
+                </section>
+                <section class="admin-card">
+                  <div class="admin-card-head"><h3>Usuarios por Cargo</h3></div>
+                  <div class="admin-role-chart" id="adminRoleChart"></div>
+                </section>
+                <section class="admin-card">
+                  <div class="admin-card-head"><h3>Status do Servidor</h3></div>
+                  <div class="admin-server-status" id="adminServerStatus"></div>
+                </section>
+                <section class="admin-card admin-card-wide">
+                  <div class="admin-card-head"><h3>Usuarios Suspensos Recentemente</h3><button type="button" data-admin-section-link="bans">Ver todos</button></div>
+                  <div class="admin-users-list" id="adminBannedUsersList"></div>
+                </section>
+                <section class="admin-card">
+                  <div class="admin-card-head"><h3>Atividade Recente</h3><button type="button" data-admin-section-link="activity">Ver todos</button></div>
+                  <div class="admin-compact-list" id="adminActivityList"></div>
+                </section>
+                <section class="admin-card">
+                  <div class="admin-card-head"><h3>Informacoes do Site</h3></div>
+                  <div class="admin-site-info" id="adminSiteInfo"></div>
+                </section>
+              </div>
+            </section>
+
+            <section class="admin-section" data-admin-section="users">
+              <div class="admin-page-heading"><div><h2>Usuarios</h2><p>Gerencie LobbyPoints, suspensoes e banimentos.</p></div></div>
+              <section class="admin-card">
+                <form class="admin-users-toolbar" id="adminUsersSearchForm">
+                  <input type="text" id="adminUsersSearchInput" placeholder="Buscar por nome, @slug ou email">
+                  <select id="adminUsersStatusFilter" aria-label="Filtrar usuarios">
+                    <option value="all">Todos</option>
+                    <option value="active">Ativos</option>
+                    <option value="suspended">Suspensos</option>
+                  </select>
+                  <button class="secondary-button" type="submit">Buscar</button>
+                </form>
+                <div class="admin-suspension-tools">
+                  <select id="adminSuspensionDuration" aria-label="Duracao da suspensao">
+                    <option value="24h">24 horas</option>
+                    <option value="7d">7 dias</option>
+                    <option value="permanent">Permanente</option>
+                  </select>
+                  <input type="text" id="adminSuspensionReason" placeholder="Motivo da suspensao (opcional)">
+                </div>
+                <div class="admin-users-list" id="adminUsersManageList"></div>
+              </section>
+            </section>
+
+            <section class="admin-section" data-admin-section="reports">
+              <div class="admin-page-heading"><div><h2>Reports</h2><p>Modere denuncias pendentes e acompanhe bugs enviados pelos usuarios.</p></div></div>
+              <section class="admin-card admin-reports-card">
+                <nav class="admin-report-tabs" aria-label="Tipos de report">
+                  <button class="active" type="button" data-admin-report-tab="denuncias">Denuncias <span id="adminReportsTabCount">0</span></button>
+                  <button type="button" data-admin-report-tab="bugs">Bugs <span id="adminBugsTabCount">0</span></button>
+                </nav>
+                <div class="admin-report-panel active" data-admin-report-panel="denuncias">
+                  <div class="admin-reports-list" id="adminReportsFullList"></div>
+                </div>
+                <div class="admin-report-panel" data-admin-report-panel="bugs">
+                  <div class="admin-reports-list admin-bug-reports-list" id="adminBugReportsList"></div>
+                </div>
+              </section>
+              <dialog class="admin-report-detail-dialog" id="adminReportDetailDialog" aria-labelledby="adminReportDetailTitle">
+                <div class="admin-report-detail-heading"><div><p class="admin-eyebrow">PAINEL DE MODERAÇÃO</p><h2 id="adminReportDetailTitle">Detalhes do report</h2></div><button type="button" data-report-detail-close aria-label="Fechar detalhes">×</button></div>
+                <div class="admin-report-detail-body" id="adminReportDetailBody"></div>
+                <form id="adminReportReplyForm" class="admin-report-reply-form">
+                  <label for="adminReportReplyText">Responder ao usuário</label>
+                  <textarea id="adminReportReplyText" maxlength="1500" rows="4" required placeholder="Escreva a resposta que será enviada pelo LobbyChat"></textarea>
+                  <p id="adminReportReplyStatus" role="status" aria-live="polite"></p>
+                  <footer><button class="secondary-button" type="button" data-report-detail-close>Fechar</button><button class="primary-button" type="submit">Enviar mensagem pelo LobbyChat</button></footer>
+                </form>
+              </dialog>
+            </section>
+
+            <section class="admin-section" data-admin-section="bans">
+              <div class="admin-page-heading"><div><h2>Banimentos</h2><p>Contas suspensas e historico de moderacao.</p></div></div>
+              <section class="admin-card"><div class="admin-users-list" id="adminBansFullList"></div></section>
+            </section>
+
+            <section class="admin-section" data-admin-section="badges">
+              <div class="admin-page-heading"><div><h2>Badgers</h2><p>Crie e configure as badgers da loja. A disponibilidade limita a compra; a coleção de quem comprou é preservada.</p></div></div>
+              <section class="admin-card">
+                <form id="adminBadgeForm" class="admin-badge-form">
+                  <h3 id="adminBadgeFormTitle">Nova badger</h3>
+                  <label>Nome<input name="name" required maxlength="80"></label>
+                  <label>Descrição<textarea name="description" required maxlength="1000" rows="3"></textarea></label>
+                  <div class="admin-badge-fields">
+                    <label>Categoria<select name="category"><option>Conta</option><option>Social</option><option>Especiais</option><option>Eventos</option><option>Conquistas</option></select></label>
+                    <label>Preço em LobbyPoints<input name="price" type="number" min="0" max="1000000" step="1" value="0" required></label>
+                    <label>Disponibilidade<select name="temporary"><option value="false">Permanente</option><option value="true">Temporária</option></select></label>
+                    <label>Exibir na loja<select name="enabled"><option value="true">Sim</option><option value="false">Não</option></select></label>
+                  </div>
+                  <div id="adminBadgeDates" class="admin-badge-fields" hidden>
+                    <label>Disponível a partir de<input name="startAt" type="datetime-local"></label>
+                    <label>Disponível até<input name="endAt" type="datetime-local"></label>
+                    <p>Horários no fuso do seu navegador. A venda encerra no horário final.</p>
+                  </div>
+                  <label>Arte da badger · PNG, JPG ou WebP · até 3 MB<input name="art" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+                  <img id="adminBadgePreview" class="admin-badge-preview" alt="Prévia da arte" hidden>
+                  <p id="adminBadgeMessage" role="status" aria-live="polite"></p>
+                  <div><button class="primary-button" type="submit">Salvar badger</button> <button class="secondary-button" type="button" id="adminBadgeNew">Nova badger</button></div>
+                </form>
+              </section>
+              <section class="admin-card"><h3>Catálogo de badgers</h3><div id="adminBadgeList">Abra esta seção para carregar o catálogo.</div></section>
+            </section>
+
+            <section class="admin-section" data-admin-section="banners">
+              <div class="admin-page-heading"><div><h2>Banners</h2><p>Crie e configure os banners da loja. A disponibilidade limita a compra; a coleção de quem comprou é preservada.</p></div></div>
+              <section class="admin-card">
+                <form id="adminBannerForm" class="admin-banner-form">
+                  <h3 id="adminBannerFormTitle">Novo banner</h3>
+                  <label>Nome<input name="name" required maxlength="80"></label>
+                  <label>Descrição<textarea name="description" required maxlength="1000" rows="3"></textarea></label>
+                  <div class="admin-banner-fields">
+                    <label>Categoria<select name="category"><option>Conta</option><option>Social</option><option>Especiais</option><option>Eventos</option><option>Conquistas</option></select></label>
+                    <label>Preço em LobbyPoints<input name="price" type="number" min="0" max="1000000" step="1" value="0" required></label>
+                    <label>Disponibilidade<select name="temporary"><option value="false">Permanente</option><option value="true">Temporária</option></select></label>
+                    <label>Exibir na loja<select name="enabled"><option value="true">Sim</option><option value="false">Não</option></select></label>
+                  </div>
+                  <div id="adminBannerDates" class="admin-banner-fields" hidden>
+                    <label>Disponível a partir de<input name="startAt" type="datetime-local"></label>
+                    <label>Disponível até<input name="endAt" type="datetime-local"></label>
+                    <p>Horários no fuso do seu navegador. A venda encerra no horário final.</p>
+                  </div>
+                  <label>Arte do banner · PNG, JPG ou WebP · até 3 MB · recomendado: 1600 × 600 px; outras proporções serão recortadas ao centro<input name="art" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+                  <img id="adminBannerPreview" class="admin-banner-preview" alt="Prévia da arte" hidden>
+                  <p id="adminBannerMessage" role="status" aria-live="polite"></p>
+                  <div><button class="primary-button" type="submit">Salvar banner</button> <button class="secondary-button" type="button" id="adminBannerNew">Novo banner</button></div>
+                </form>
+              </section>
+              <section class="admin-card"><h3>Catálogo de banners</h3><div id="adminBannerList">Abra esta seção para carregar o catálogo.</div></section>
+            </section>
+
+            <section class="admin-section" data-admin-section="emojis">
+              <div class="admin-page-heading"><div><h2>Emojis</h2><p>Crie e configure os emojis da loja. A disponibilidade limita a compra; a coleção de quem comprou é preservada.</p></div></div>
+              <section class="admin-card">
+                <form id="adminEmojiForm" class="admin-banner-form">
+                  <h3 id="adminEmojiFormTitle">Novo emoji</h3>
+                  <label>Nome<input name="name" required maxlength="80"></label>
+                  <label>Descrição<textarea name="description" required maxlength="1000" rows="3"></textarea></label>
+                  <div class="admin-banner-fields">
+                    <label>Categoria<select name="category"><option>Conta</option><option>Social</option><option>Especiais</option><option>Eventos</option><option>Conquistas</option></select></label>
+                    <label>Preço em LobbyPoints<input name="price" type="number" min="0" max="1000000" step="1" value="0" required></label>
+                    <label>Disponibilidade<select name="temporary"><option value="false">Permanente</option><option value="true">Temporária</option></select></label>
+                    <label>Exibir na loja<select name="enabled"><option value="true">Sim</option><option value="false">Não</option></select></label>
+                  </div>
+                  <div id="adminEmojiDates" class="admin-banner-fields" hidden>
+                    <label>Disponível a partir de<input name="startAt" type="datetime-local"></label>
+                    <label>Disponível até<input name="endAt" type="datetime-local"></label>
+                    <p>Horários no fuso do seu navegador. A venda encerra no horário final.</p>
+                  </div>
+                  <label>Arte · PNG, JPG ou WebP · até 3 MB · recomendado: 512 × 512 px; proporção e transparência preservadas<input name="art" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+                  <img id="adminEmojiPreview" class="admin-banner-preview" alt="Prévia da arte" hidden>
+                  <p id="adminEmojiMessage" role="status" aria-live="polite"></p>
+                  <div><button class="primary-button" type="submit">Salvar emoji</button> <button class="secondary-button" type="button" id="adminEmojiNew">Novo emoji</button></div>
+                </form>
+              </section>
+              <section class="admin-card"><h3>Catálogo de emojis</h3><div id="adminEmojiList">Abra esta seção para carregar o catálogo.</div></section>
+            </section>
+
+            <section class="admin-section" data-admin-section="packs">
+              <div class="admin-page-heading"><div><h2>Pacotes</h2><p>Crie e configure os pacotes da loja. A disponibilidade limita a compra; a coleção de quem comprou é preservada.</p></div></div>
+              <section class="admin-card">
+                <form id="adminPackForm" class="admin-banner-form">
+                  <h3 id="adminPackFormTitle">Novo pacote</h3>
+                  <label>Nome<input name="name" required maxlength="80"></label>
+                  <label>Descrição<textarea name="description" required maxlength="1000" rows="3"></textarea></label>
+                  <div class="admin-banner-fields">
+                    <label>Categoria<select name="category"><option>Conta</option><option>Social</option><option>Especiais</option><option>Eventos</option><option>Conquistas</option></select></label>
+                    <label>Preço em LobbyPoints<input name="price" type="number" min="0" max="1000000" step="1" value="0" required></label>
+                    <label>Disponibilidade<select name="temporary"><option value="false">Permanente</option><option value="true">Temporária</option></select></label>
+                    <label>Exibir na loja<select name="enabled"><option value="true">Sim</option><option value="false">Não</option></select></label>
+                  </div>
+                  <div id="adminPackDates" class="admin-banner-fields" hidden>
+                    <label>Disponível a partir de<input name="startAt" type="datetime-local"></label>
+                    <label>Disponível até<input name="endAt" type="datetime-local"></label>
+                    <p>Horários no fuso do seu navegador. A venda encerra no horário final.</p>
+                  </div>
+                  <fieldset><legend>Itens incluídos no pacote</legend><div id="adminPackChoices">Carregue o catálogo para selecionar os itens.</div></fieldset>
+                  <label>Arte · PNG, JPG ou WebP · até 3 MB · recomendado: 512 × 512 px; proporção e transparência preservadas<input name="art" type="file" accept="image/png,image/jpeg,image/webp" required></label>
+                  <img id="adminPackPreview" class="admin-banner-preview" alt="Prévia da arte" hidden>
+                  <p id="adminPackMessage" role="status" aria-live="polite"></p>
+                  <div><button class="primary-button" type="submit">Salvar pacote</button> <button class="secondary-button" type="button" id="adminPackNew">Novo pacote</button></div>
+                </form>
+              </section>
+              <section class="admin-card"><h3>Catálogo de pacotes</h3><div id="adminPackList">Abra esta seção para carregar o catálogo.</div></section>
+            </section>
+
+            <section class="admin-section" data-admin-section="arcade">
+              <div class="admin-page-heading"><div><h2>LobbyArcade</h2><p>Gerencie o Quiz Gamer, Adivinhe a Capa e Termo Gamer.</p></div></div>
+              <nav class="admin-arcade-tabs" aria-label="Jogos do LobbyArcade">
+                <button type="button" class="active" data-lobbyarcade-tab="quiz">Quiz</button>
+                <button type="button" data-lobbyarcade-tab="cover">Adivinhe a Capa</button>
+                <button type="button" data-lobbyarcade-tab="word">Termo Gamer</button>
+              </nav>
+              <div class="admin-arcade-panel active" data-lobbyarcade-panel="quiz"><div id="adminQuizRoot">Abra esta aba para carregar o Quiz.</div></div>
+              <div class="admin-arcade-panel" data-lobbyarcade-panel="cover"><div id="adminCoverGuessRoot">Abra esta aba para carregar as configurações.</div></div>
+              <div class="admin-arcade-panel" data-lobbyarcade-panel="word"><div id="adminWordGameRoot">Abra esta aba para carregar as configurações.</div></div>
+            </section>
+
+            <section class="admin-section" data-admin-section="advertisers"><div class="admin-page-heading"><div><h2>Central dos anunciantes</h2><p>Configure o pacote, revise campanhas e acompanhe pagamentos automáticos pelo PagBank.</p></div></div><div id="adminAdvertiserRoot">Abra esta seção para carregar.</div></section>
+
+            <section class="admin-section" data-admin-section="roles">
+              <div class="admin-page-heading"><div><h2>Cargos</h2><p>Gerencie cargos, beta e permissoes administrativas.</p></div></div>
+              <section class="admin-card">
+                <div class="admin-beta-grid">
+                  <div class="admin-beta-card"><small>Status beta</small><strong id="adminBetaStatus">Carregando...</strong></div>
+                  <div class="admin-beta-card"><small>Encerramento</small><strong id="adminBetaEndAt">-</strong></div>
+                  <div class="admin-beta-card"><small>Usuarios com insignia</small><strong id="adminBetaCount">0</strong></div>
+                </div>
+                <form class="admin-beta-form" id="adminBetaSettingsForm">
+                  <select id="adminBetaEnabled" aria-label="Status do beta"><option value="true">Beta ativo</option><option value="false">Beta encerrado</option></select>
+                  <input type="datetime-local" id="adminBetaEndDate" aria-label="Data final do beta">
+                  <button class="secondary-button" type="submit">Salvar beta</button>
+                </form>
+                <form class="admin-beta-form" id="adminBetaBadgeGrantForm">
+                  <input type="text" id="adminBetaTargetUser" placeholder="ID, @slug ou email">
+                  <button class="primary-button" type="submit">Conceder insignia</button>
+                  <button class="danger-button" type="button" id="adminBetaRevokeBtn">Remover insignia</button>
+                </form>
+              </section>
+            </section>
+
+            <section class="admin-section" data-admin-section="posts">
+              <div class="admin-page-heading"><div><h2>Posts</h2><p>Anuncios patrocinados e publicacao paga por Pix.</p></div></div>
+              <section class="admin-card">
+                <form class="admin-ad-form" id="adminAdForm">
+                  <input type="text" id="adminAdBrand" placeholder="Marca ou anunciante">
+                  <input type="text" id="adminAdTitle" placeholder="Titulo do anuncio">
+                  <textarea id="adminAdText" placeholder="Texto que aparece no feed"></textarea>
+                  <input type="url" id="adminAdLink" placeholder="Link de destino, exemplo: https://...">
+                  <input type="text" id="adminAdPixKey" placeholder="Chave Pix para receber">
+                  <input type="text" id="adminAdPixReference" placeholder="Referencia Pix, exemplo: LobbyChat-ADS-001">
+                  <input type="number" id="adminAdAmount" placeholder="Valor em R$" min="1" step="0.01">
+                  <input type="datetime-local" id="adminAdStartsAt" aria-label="Inicio do anuncio">
+                  <input type="datetime-local" id="adminAdEndsAt" aria-label="Fim do anuncio">
+                  <input type="text" id="adminAdTargetGames" placeholder="Jogos-alvo separados por virgula">
+                  <input type="text" id="adminAdTargetCommunities" placeholder="Comunidades-alvo separadas por virgula">
+                  <label class="admin-ad-media"><span>Midia do anuncio</span><input type="file" id="adminAdMedia" accept="image/*,video/*"></label>
+                  <button class="primary-button" type="submit">Criar anuncio</button>
+                </form>
+                <div class="admin-ads-list" id="adminAdsList"></div>
+              </section>
+            </section>
+
+            <section class="admin-section" data-admin-section="activity">
+              <div class="admin-placeholder admin-card">
+                <div class="admin-card-head">
+                  <h2>Logs de Atividade</h2>
+                  <select class="admin-date-range" id="adminLogDateRange" aria-label="Periodo dos logs">
+                    <option value="all">Todo tempo</option>
+                    <option value="30d" selected>1 mes</option>
+                    <option value="7d">1 semana</option>
+                    <option value="today">Hoje</option>
+                    <option value="180d">6 meses</option>
+                    <option value="365d">1 ano</option>
+                  </select>
+                </div>
+                <div id="adminActivityFullList"></div>
+              </div>
+            </section>
+            <section class="admin-section" data-admin-section="permissions"><div class="admin-placeholder admin-card"><h2>Permissoes</h2><p>Permissoes baseadas nos cargos Administrador, Beta tester, Membro e Suspenso.</p></div></section>
+            <section class="admin-section" data-admin-section="notices"><div class="admin-placeholder admin-card"><h2>Avisos</h2><p>Use notificacoes e posts fixados para avisos globais.</p></div></section>
+            <section class="admin-section" data-admin-section="pages"><div class="admin-placeholder admin-card"><h2>Paginas</h2><p>Area preparada para gerenciar paginas estaticas.</p></div></section>
+            <section class="admin-section" data-admin-section="categories"><div class="admin-placeholder admin-card"><h2>Categorias</h2><p>Organize comunidades e conteudos por categoria.</p></div></section>
+            <section class="admin-section" data-admin-section="media"><div class="admin-placeholder admin-card"><h2>Midia</h2><p>Biblioteca de imagens e videos enviados no LobbyChat.</p></div></section>
+            <section class="admin-section" data-admin-section="settings"><div class="admin-placeholder admin-card"><h2>Configuracoes</h2><div id="adminSiteInfoFull"></div></div></section>
+            <section class="admin-section" data-admin-section="appearance"><div class="admin-placeholder admin-card"><h2>Aparencia</h2><p>Tema ativo: Dark Admin v2.1.</p></div></section>
+            <section class="admin-section" data-admin-section="plugins"><div class="admin-placeholder admin-card"><h2>Plugins</h2><p>Plugins internos carregados: Comunidades, Posts, Mensagens e Ads.</p></div></section>
+            <section class="admin-section" data-admin-section="seo"><div class="admin-placeholder admin-card"><h2>SEO</h2><p>URLs publicas e perfis usam slugs amigaveis.</p></div></section>
+            <section class="admin-section" data-admin-section="backup">
+              <div class="admin-placeholder admin-card">
+                <h2>Backup</h2>
+                <p>Os dados locais ficam em gamer-data.json. Faça cópias periódicas desse arquivo.</p>
+                <!-- STAGING-PUBLISH-CONTROL-START -->
+                <div class="admin-release-history">
+                  <div class="admin-release-history-heading"><div><span class="admin-release-eyebrow">PUBLICAÇÕES</span><h3>Versões do site</h3><p>O número sobe automaticamente a cada publicação concluída.</p></div><button type="button" id="refreshSiteVersions"><span aria-hidden="true">↻</span> Atualizar lista</button></div>
+                  <div id="adminSiteVersions" class="admin-release-list" aria-live="polite"><p class="admin-release-empty">Carregando versões…</p></div>
+                </div>
+                <!-- STAGING-PUBLISH-CONTROL-END -->
+              </div>
+            </section>
+            <section class="admin-section" data-admin-section="server"><div class="admin-placeholder admin-card"><h2>Status do Servidor</h2><div id="adminServerStatusFull"></div></div></section>
+            <section class="admin-section" data-admin-section="maintenance"><div class="admin-placeholder admin-card"><h2>Manutencao</h2><p>Monitore reports, usuarios suspensos e anuncios ativos antes de publicar mudancas.</p></div></section>
+          </main>
+        </div>
+      </section>
+
+      <section class="page" id="settingsPage" data-page="settings">
+        <div class="settings-page-shell">
+          <nav class="settings-tabs" aria-label="Secoes de configuracoes">
+            <button class="active" type="button" data-settings-tab="all">Todos</button>
+            <button type="button" data-settings-tab="account">Conta</button>
+            <button type="button" data-settings-tab="privacy">Privacidade</button>
+            <button type="button" data-settings-tab="notifications">Notificacoes</button>
+            <button type="button" data-settings-tab="feed">Feed e Conteudo</button>
+            <button type="button" data-settings-tab="chat">Chat</button>
+            <button type="button" data-settings-tab="security">Seguranca</button>
+            <button type="button" data-settings-tab="appearance">Aparencia</button>
+            <button type="button" data-settings-tab="communities">Comunidades</button>
+          </nav>
+
+          <header class="settings-page-heading">
+            <span class="settings-title-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg>
+            </span>
+            <div>
+              <h1>Conta</h1>
+              <p>Gerencie as informacoes e preferencias da sua conta.</p>
+            </div>
+          </header>
+
+          <div class="settings-account-grid" data-settings-panel="account">
+            <section class="settings-card">
+              <div class="settings-card-title">
+                <span aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg>
+                </span>
+                <h2>Informacoes da conta</h2>
+              </div>
+              <div class="settings-info-row">
+                <div>
+                  <span>E-mail</span>
+                  <strong id="settingsAccountEmail">usuario@email.com</strong>
+                </div>
+                <button class="settings-outline-button" type="button" data-settings-action="change-email">Alterar e-mail</button>
+              </div>
+              <div class="settings-info-row">
+                <div>
+                  <span>Senha</span>
+                  <strong id="settingsAccountPassword">**************</strong>
+                </div>
+                <button class="settings-outline-button" type="button" data-settings-action="change-password">Alterar senha</button>
+              </div>
+            </section>
+
+            <section class="settings-card settings-sessions-card">
+              <div class="settings-card-title">
+                <span aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6v2h3v2H7v-2h3v-2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v8h16V7H4Z"/></svg>
+                </span>
+                <h2>Sessoes e dispositivos</h2>
+              </div>
+              <p>Voce esta conectado nestes dispositivos:</p>
+              <div class="settings-device-list" id="settingsDeviceList"></div>
+              <button class="settings-wide-button" type="button" data-settings-action="logout-all">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v8H4v-8a2 2 0 0 1 2-2h1Zm2 0h6V7a3 3 0 0 0-6 0v3Z"/></svg>
+                Encerrar sessao em todos os dispositivos
+              </button>
+            </section>
+
+            <section class="settings-card">
+              <div class="settings-card-title">
+                <span aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M8.6 15.4 6 18a4.2 4.2 0 0 1-6-6l3.3-3.3a4.2 4.2 0 0 1 5.6-.3L7.4 9.9a2.2 2.2 0 0 0-2.7.2l-3.3 3.3A2.2 2.2 0 0 0 4.6 16l2.6-2.6 1.4 1.4Zm6.8-6.8L18 6a4.2 4.2 0 0 1 6 6l-3.3 3.3a4.2 4.2 0 0 1-5.6.3l1.5-1.5a2.2 2.2 0 0 0 2.7-.2l3.3-3.3A2.2 2.2 0 1 0 19.4 8l-2.6 2.6-1.4-1.4ZM7 13l6-6 1.4 1.4-6 6L7 13Z"/></svg>
+                </span>
+                <h2>Login com terceiros</h2>
+              </div>
+              <div class="settings-provider-list">
+                <article>
+                  <span class="settings-provider-logo google"><img src="/assets/google-login-logo.png" alt=""></span>
+                  <div>
+                    <strong>Google</strong>
+                    <small id="settingsGoogleStatus">Desconectado</small>
+                  </div>
+                  <label class="settings-switch">
+                    <input type="checkbox" id="settingsGoogleToggle" data-settings-provider="google">
+                    <span></span>
+                  </label>
+                </article>
+                <article>
+                  <span class="settings-provider-logo discord"><img src="/assets/discord-login-logo.png" alt=""></span>
+                  <div>
+                    <strong>Discord</strong>
+                    <small id="settingsDiscordStatus">Desconectado</small>
+                  </div>
+                  <label class="settings-switch">
+                    <input type="checkbox" id="settingsDiscordToggle" data-settings-provider="discord">
+                    <span></span>
+                  </label>
+                </article>
+              </div>
+              <p class="settings-muted-copy">Use sua conta do Google ou Discord para fazer login com mais rapidez e seguranca.</p>
+            </section>
+          </div>
+
+          <section class="settings-card settings-chat-section" data-settings-panel="chat" hidden><div class="settings-card-title"><h2>Preferências do Chat</h2></div><p>Configure tema, notificações e bloqueio de mensagens para cada conversa.</p><div id="settingsChatRoot">Abra a seção Chat para carregar suas preferências.</div></section>
+
+          <section class="settings-danger-zone">
+            <div>
+              <h2>Excluir conta</h2>
+              <p>Esta acao e permanente e nao pode ser desfeita. Todos os seus dados serao apagados.</p>
+            </div>
+            <button class="settings-danger-button" type="button" data-settings-action="delete-account">Excluir conta</button>
+            <footer>
+              <span>Para sua seguranca, sera necessario confirmar sua identidade antes de excluir a conta.</span>
+              <button type="button" data-settings-action="delete-help">Saiba mais</button>
+            </footer>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="steamResultPage" data-page="steam-result">
+        <div class="steam-result">
+          <section class="panel steam-result-card">
+            <div class="brand-mark steam-result-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img"><path d="M7.4 10.1h2.1v2H12v2H9.5v2H7.4v-2H4.9v-2h2.5v-2Zm7.2 1.1a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4Zm3.1 4.5a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4ZM7.1 6.5h9.8c2.3 0 4.2 1.6 4.6 3.9l.8 4.8c.4 2.3-1.4 4.4-3.7 4.4-.9 0-1.8-.3-2.4-1l-1.4-1.4H9.2l-1.4 1.4c-.7.6-1.5 1-2.4 1-2.3 0-4.1-2.1-3.7-4.4l.8-4.8c.4-2.3 2.3-3.9 4.6-3.9Z"/></svg>
+            </div>
+            <h1 id="steamResultTitle">Steam vinculada</h1>
+            <p id="steamResultText">Sua conta Steam foi conectada com sucesso. Você pode fechar esta aba.</p>
+            <button class="primary-button" id="closeSteamResultBtn" type="button">Fechar aba</button>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="profileEditorModal" hidden>
+    <section class="modal-card profile-editor-modal" role="dialog" aria-modal="true" aria-labelledby="profileEditorTitle">
+      <div class="profile-modal-head">
+        <div class="profile-modal-title-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg>
+        </div>
+        <div class="section-heading">
+          <h2 id="profileEditorTitle">Personalizar perfil</h2>
+          <p>Atualize foto, banner, bio e jogos favoritos.</p>
+        </div>
+        <button class="profile-modal-close" id="closeProfileEditorBtn" type="button" aria-label="Fechar">×</button>
+      </div>
+      <form class="profile-form" id="profileForm">
+        <input type="hidden" id="avatarInput" value="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=360&q=80">
+        <input type="hidden" id="profileBannerInput" value="">
+        <input type="file" id="avatarFileInput" accept="image/*" hidden>
+
+        <div class="profile-editor-left">
+          <section class="profile-editor-field">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4V5Zm2 2v8.6l3.6-3.5 2.8 2.7 3.5-4.2L18 13.3V7H6Z"/></svg>Banner do perfil</h3>
+            <div class="profile-banner-picker" id="profileBannerPreview">
+              <button type="button" id="changeProfileBannerBtn">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4V5Zm2 2v8.6l3.6-3.5 2.8 2.7 3.5-4.2L18 13.3V7H6Z"/></svg>
+                Escolher banner
+              </button>
+            </div>
+            <p>Compre banners na loja para liberar novas opções no inventário.</p>
+          </section>
+
+          <section class="profile-editor-field">
+            <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg>Foto de perfil</h3>
+            <div class="profile-photo-editor-row">
+              <button class="profile-photo-preview" type="button" id="changeProfilePhotoBtn" aria-label="Alterar foto de perfil">
+                <img id="profileEditorAvatarPreview" alt="Foto atual">
+                <span class="profile-photo-edit-badge">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.3V20h2.7L18.1 8.6l-2.7-2.7L4 17.3Zm15.8-10.4 1.1-1.1a1.3 1.3 0 0 0 0-1.9l-.8-.8a1.3 1.3 0 0 0-1.9 0l-1.1 1.1 2.7 2.7Z"/></svg>
+                </span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <div class="profile-editor-right">
+          <div class="profile-editor-two">
+            <label class="profile-editor-field">
+              <span>Nome de jogador</span>
+              <div class="profile-input-check">
+                <input type="text" id="nameInput" value="NeonRider">
+                <i aria-hidden="true">✓</i>
+              </div>
+            </label>
+            <label class="profile-editor-field">
+              <span>URL personalizada <small title="Baseada no seu nome de jogador">i</small></span>
+              <div class="profile-input-check">
+                <input type="text" id="profileSlugPreview" value="/u/neonrider" readonly>
+                <i aria-hidden="true">✓</i>
+              </div>
+            </label>
+          </div>
+          <div class="profile-public-preview">
+            <span id="profileEditorPublicUrl">http://localhost:3334/u/neonrider</span>
+            <button id="copyPublicUrlInlineBtn" type="button" aria-label="Copiar URL pública">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8V8Zm-3 8H3V3h13v2H5v11Z"/></svg>
+            </button>
+          </div>
+
+          <label class="profile-editor-field profile-bio-field">
+            <span>Bio</span>
+            <textarea id="bioInput" rows="5">Main duelist, fã de RPGs e sempre online para uma ranked bem jogada.</textarea>
+            <em id="profileBioCounter">0/160</em>
+          </label>
+
+          <div class="profile-editor-field profile-games-field">
+            <span>Jogos favoritos</span>
+            <div class="profile-games-editor" id="profileGamesEditor">
+              <div id="profileGameChips"></div>
+              <label class="profile-games-search" for="profileGamesSearch">Pesquisar jogos</label>
+              <input type="search" id="profileGamesSearch" placeholder="Busque e selecione até 5 jogos" autocomplete="off">
+              <div class="profile-games-options" id="profileGamesOptions" role="listbox" aria-label="Jogos disponíveis" aria-multiselectable="true"></div>
+            </div>
+            <input type="hidden" id="gamesInput" value="Valorant, Elden Ring, Rocket League, Minecraft">
+            <em id="profileGamesCounter">0/5</em>
+          </div>
+
+          <section class="profile-editor-field profile-links-editor">
+            <div class="profile-links-editor-head">
+              <span>Links do perfil</span>
+              <div class="profile-links-menu-wrap" id="profileEditorLinksMenuWrap">
+                <button class="profile-links-add-button" id="openProfileEditorLinksMenuBtn" type="button" aria-label="Adicionar link" aria-haspopup="menu" aria-expanded="false">+</button>
+                <div class="profile-links-menu" id="profileEditorLinksMenu" role="menu" hidden>
+                  <button type="button" data-editor-link-platform="steam">Steam</button>
+                  <button type="button" data-editor-link-platform="playstation">PSN</button>
+                  <button type="button" data-editor-link-platform="xbox">Xbox Account</button>
+                  <button type="button" data-editor-link-platform="discord">Discord</button>
+                  <button type="button" data-editor-link-platform="github">GitHub</button>
+                </div>
+              </div>
+            </div>
+            <div class="profile-editor-two profile-links-editor-grid">
+              <div class="profile-link-input-wrap" data-link-field="steam" hidden>
+                <input type="url" id="steamLinkInput" placeholder="Link da Steam">
+              </div>
+              <div class="profile-link-input-wrap" data-link-field="playstation" hidden>
+                <input type="url" id="psnLinkInput" placeholder="Link da PSN">
+              </div>
+              <div class="profile-link-input-wrap" data-link-field="xbox" hidden>
+                <input type="url" id="xboxLinkInput" placeholder="Link do Xbox Account">
+              </div>
+              <div class="profile-link-input-wrap" data-link-field="discord" hidden>
+                <input type="url" id="discordLinkInput" placeholder="Link do Discord">
+              </div>
+              <div class="profile-link-input-wrap" data-link-field="github" hidden>
+                <input type="url" id="githubLinkInput" placeholder="Link do GitHub">
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="profile-visibility-card">
+          <div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm0 2c1.1 0 2.2 1.5 2.7 4h-5.4C9.8 5.5 10.9 4 12 4Zm-7.7 9A8 8 0 0 1 4 12c0-.7.1-1.4.3-2h3.1a16 16 0 0 0 0 4H4.3Zm.9 2h2.6c.3 1.2.7 2.3 1.3 3.1A8.1 8.1 0 0 1 5.2 15Zm2.6-7H5.2a8.1 8.1 0 0 1 3.9-3.1A11 11 0 0 0 7.8 8Zm4.2 12c-1.1 0-2.2-1.5-2.7-4h5.4c-.5 2.5-1.6 4-2.7 4Zm3.1-6H8.9a13.3 13.3 0 0 1 0-4h6.2a13.3 13.3 0 0 1 0 4Zm-.2 4.1c.6-.8 1-1.9 1.3-3.1h2.6a8.1 8.1 0 0 1-3.9 3.1ZM16.6 14a16 16 0 0 0 0-4h3.1c.2.6.3 1.3.3 2s-.1 1.4-.3 2h-3.1Zm-.4-6a11 11 0 0 0-1.3-3.1A8.1 8.1 0 0 1 18.8 8h-2.6Z"/></svg>
+            <strong>Perfil público</strong>
+            <span>Seu perfil ficará visível para todos.</span>
+          </div>
+          <div class="profile-modal-actions">
+            <button class="secondary-button" id="cancelProfileEditBtn" type="button">Cancelar</button>
+            <button class="primary-button" type="submit">Salvar alterações</button>
+          </div>
+        </div>
+      </form>
+      <div class="public-url-box">
+        <div>
+          <strong>URL do perfil público</strong>
+          <span>Compartilhe seu perfil com a comunidade.</span>
+        </div>
+        <code id="publicProfileUrl">/u/neonrider</code>
+        <button class="secondary-button" id="copyPublicUrlBtn" type="button">Copiar link</button>
+      </div>
+    </section>
+  </div>
+  <div class="modal-backdrop profile-frame-picker-backdrop" id="profileBannerPickerModal" hidden>
+    <section class="modal-card profile-frame-picker-modal profile-banner-picker-modal" role="dialog" aria-modal="true" aria-labelledby="profileBannerPickerTitle">
+      <div class="profile-frame-picker-head">
+        <div>
+          <h2 id="profileBannerPickerTitle">Inventário de banners</h2>
+          <p>Selecione um banner comprado para usar no topo do perfil.</p>
+        </div>
+        <button class="profile-frame-picker-close" id="closeProfileBannerPickerBtn" type="button" aria-label="Fechar">×</button>
+      </div>
+      <div class="profile-frame-picker-grid profile-banner-picker-grid" id="profileBannerPickerGrid"></div>
+      <footer class="profile-frame-picker-actions">
+        <button class="secondary-button" id="profileBannerClearBtn" type="button">Usar sem banner</button>
+        <div class="profile-frame-picker-pages">
+          <button type="button" id="profileBannerPrevPageBtn" aria-label="Página anterior">‹</button>
+          <span id="profileBannerPickerPage">1 / 1</span>
+          <button type="button" id="profileBannerNextPageBtn" aria-label="Próxima página">›</button>
+        </div>
+      </footer>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="reportModal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+      <div class="section-heading">
+        <h2 id="reportModalTitle">Reportar publicação</h2>
+        <p id="reportModalSubtitle">Conte o que ha de errado com este post.</p>
+      </div>
+      <form id="reportForm" class="report-form">
+        <label>
+          <span id="reportReasonLabel">Motivo</span>
+          <select id="reportReason" required>
+            <option value="">Selecione</option>
+            <option value="spam">Spam</option>
+            <option value="abuse">Abuso ou assédio</option>
+            <option value="hate">Discurso de ódio</option>
+            <option value="scam">Golpe ou fraude</option>
+            <option value="other">Outro</option>
+          </select>
+        </label>
+        <label class="bug-report-field" hidden>
+          Prioridade
+          <select id="bugReportPriority">
+            <option value="normal">Normal</option>
+            <option value="high">Alta</option>
+            <option value="critical">Critica</option>
+          </select>
+        </label>
+        <label>
+          Detalhes
+          <textarea id="reportDetails" rows="4" placeholder="Opcional"></textarea>
+        </label>
+        <label class="bug-report-upload bug-report-field" hidden>
+          <span>Anexo</span>
+          <input type="file" id="bugReportAttachment" accept="image/*,video/*">
+          <strong>Adicionar imagem ou video</strong>
+          <small id="bugReportAttachmentName">PNG, JPG, GIF, MP4 ou WebM ate 50 MB.</small>
+        </label>
+        <div class="modal-actions">
+          <button class="secondary-button" id="cancelReportBtn" type="button">Cancelar</button>
+          <button class="primary-button" id="reportSubmitBtn" type="submit">Enviar report</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop chat-media-modal-backdrop" id="chatMediaModal" hidden>
+    <section class="chat-media-modal" role="dialog" aria-modal="true" aria-label="Mídia da conversa">
+      <button class="chat-media-modal-close" id="closeChatMediaModalBtn" type="button" aria-label="Fechar">×</button>
+      <img id="chatMediaModalImage" alt="Mídia da conversa">
+      <video id="chatMediaModalVideo" controls playsinline hidden></video>
+    </section>
+  </div>
+  <div class="modal-backdrop store-item-modal-backdrop" id="storeItemModal" hidden>
+    <section class="store-item-modal" role="dialog" aria-modal="true" aria-labelledby="storeItemModalTitle">
+      <button class="store-item-modal-close" id="closeStoreItemModalBtn" type="button" aria-label="Fechar">×</button>
+      <div class="store-item-modal-media">
+        <img id="storeItemModalImage" alt="Imagem do item da loja">
+      </div>
+      <footer>
+        <div>
+          <h2 id="storeItemModalTitle">Item da loja</h2>
+          <span id="storeItemModalType"></span>
+        </div>
+        <strong id="storeItemModalPrice"></strong>
+      </footer>
+    </section>
+  </div>
+  <div class="modal-backdrop contact-modal-backdrop" id="contactModal" hidden>
+    <section class="contact-modal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+      <header class="contact-modal-head">
+        <div class="contact-modal-title">
+          <span class="contact-modal-title-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H8.4L4 21.2V18H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm2 5v2h12V9H6Zm0 4v2h8v-2H6Z"/></svg>
+          </span>
+          <div>
+            <h2 id="contactModalTitle">Fale com a gente</h2>
+            <p>Estamos prontos para ajudar você. Escolha o melhor canal de contato.</p>
+          </div>
+        </div>
+        <button class="contact-modal-close" id="closeContactModalBtn" type="button" aria-label="Fechar">×</button>
+      </header>
+      <div class="contact-channel-list">
+        <a class="contact-channel-card" href="mailto:lobbychatbr@gmail.com">
+          <span class="contact-channel-icon email" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 3.2V17h16V8.2l-8 5.2-8-5.2Zm1.4-1.2 6.6 4.3L18.6 7H5.4Z"/></svg>
+          </span>
+          <span>
+            <strong>E-mail da empresa</strong>
+            <small>lobbychatbr@gmail.com</small>
+          </span>
+          <i aria-hidden="true">›</i>
+        </a>
+        <a class="contact-channel-card" href="https://wa.me/5544988607367" target="_blank" rel="noopener noreferrer">
+          <span class="contact-channel-icon whatsapp" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2a9.8 9.8 0 0 0-8.5 14.7L2.4 22l5.4-1.1A9.8 9.8 0 1 0 12 2Zm0 2a7.8 7.8 0 1 1-3.6 14.7l-.3-.2-3 .6.6-2.9-.2-.3A7.8 7.8 0 0 1 12 4Zm-3 4.1c-.2 0-.5.1-.8.5-.3.4-.9 1.1-.9 2.6s1.1 3 1.3 3.2c.2.2 2.1 3.4 5.2 4.5 2.6.9 3.1.5 3.7.4.6-.1 1.8-.8 2.1-1.5.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.7-.4l-2.1-1c-.3-.1-.6-.2-.8.2-.2.3-.8 1-1 1.2-.2.2-.4.3-.7.1-.4-.2-1.5-.6-2.8-1.7-1-1-1.7-2.1-2-2.5-.2-.4 0-.6.2-.8.2-.2.4-.4.5-.6.2-.2.2-.4.3-.6.1-.2 0-.5 0-.6l-1-2.3c-.2-.5-.4-.5-.7-.5H9Z"/></svg>
+          </span>
+          <span>
+            <strong>WhatsApp</strong>
+            <small>(44) 98860-7367</small>
+            <small>Segunda a sexta, 8h às 18h</small>
+          </span>
+          <i aria-hidden="true">›</i>
+        </a>
+        <button class="contact-channel-card" type="button" id="contactChatOnlineBtn">
+          <span class="contact-channel-icon chat" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9.5L5 20.2V17a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm2 4v2h10V9H7Zm0 4v2h6v-2H7Z"/></svg>
+          </span>
+          <span>
+            <strong>Chat online</strong>
+            <small>Fale com nosso time agora</small>
+            <small class="contact-online"><b></b>Online</small>
+          </span>
+          <i aria-hidden="true">›</i>
+        </button>
+      </div>
+      <footer class="contact-secure-note">
+        <span aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2 20 5.5v6.1c0 5-3.4 8.8-8 10.4-4.6-1.6-8-5.4-8-10.4V5.5L12 2Zm0 2.2L6 6.8v4.8c0 3.8 2.4 6.8 6 8.2 3.6-1.4 6-4.4 6-8.2V6.8l-6-2.6Zm3.8 5.2 1.4 1.4-5.8 5.8-3.4-3.4 1.4-1.4 2 2 4.4-4.4Z"/></svg>
+        </span>
+        <div>
+          <strong>Atendimento seguro</strong>
+          <small>Seus dados estão protegidos e nunca serão compartilhados.</small>
+        </div>
+      </footer>
+    </section>
+  </div>
+  <div class="modal-backdrop password-reset-backdrop" id="passwordResetEmailModal" hidden>
+    <section class="modal-card password-reset-modal" role="dialog" aria-modal="true" aria-labelledby="passwordResetEmailTitle">
+      <div class="password-reset-head">
+        <div>
+          <h2 id="passwordResetEmailTitle">Recuperar senha</h2>
+          <p>Digite o email da sua conta para receber um codigo de verificacao.</p>
+        </div>
+        <button class="profile-modal-close" type="button" data-password-reset-close aria-label="Fechar">×</button>
+      </div>
+      <form class="password-reset-form" id="passwordResetRequestForm">
+        <label>
+          Email
+          <input type="email" id="passwordResetEmail" placeholder="voce@gamer.com" autocomplete="email" required>
+        </label>
+        <button class="primary-button full" id="passwordResetRequestSubmit" type="submit">Enviar email</button>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop password-reset-backdrop" id="passwordResetCodeModal" hidden>
+    <section class="modal-card password-reset-modal" role="dialog" aria-modal="true" aria-labelledby="passwordResetCodeTitle">
+      <div class="password-reset-head">
+        <div>
+          <h2 id="passwordResetCodeTitle">Verificar codigo</h2>
+          <p>Digite o codigo de 6 digitos que enviamos para seu email.</p>
+        </div>
+        <button class="profile-modal-close" type="button" data-password-reset-close aria-label="Fechar">×</button>
+      </div>
+      <form class="password-reset-form" id="passwordResetCodeForm" hidden>
+        <input type="hidden" id="passwordResetVerifiedEmail">
+        <label>
+          Codigo recebido
+          <input class="password-reset-code-input" type="text" id="passwordResetCode" placeholder="000000" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+        </label>
+        <button class="primary-button full" id="passwordResetCodeSubmit" type="submit">Verificar codigo</button>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop password-reset-backdrop" id="passwordResetNewPasswordModal" hidden>
+    <section class="modal-card password-reset-modal" role="dialog" aria-modal="true" aria-labelledby="passwordResetNewPasswordTitle">
+      <div class="password-reset-head">
+        <div>
+          <h2 id="passwordResetNewPasswordTitle">Criar nova senha</h2>
+          <p>Digite e confirme sua nova senha para voltar a acessar a conta.</p>
+        </div>
+        <button class="profile-modal-close" type="button" data-password-reset-close aria-label="Fechar">×</button>
+      </div>
+      <form class="password-reset-form" id="passwordResetConfirmForm" hidden>
+        <input type="hidden" id="passwordResetToken">
+        <label>
+          Nova senha
+          <span class="password-field">
+            <input type="password" id="passwordResetNewPassword" placeholder="8 caracteres, com letras e números" autocomplete="new-password" minlength="8" maxlength="128" required>
+            <button class="password-toggle" type="button" data-password-toggle="passwordResetNewPassword" aria-label="Mostrar senha" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5.2 0 8.6 4.5 9.7 6.2a1.5 1.5 0 0 1 0 1.6C20.6 14.5 17.2 19 12 19s-8.6-4.5-9.7-6.2a1.5 1.5 0 0 1 0-1.6C3.4 9.5 6.8 5 12 5Zm0 2C8.1 7 5.4 10.1 4.3 12c1.1 1.9 3.8 5 7.7 5s6.6-3.1 7.7-5C18.6 10.1 15.9 7 12 7Zm0 2.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z"/></svg>
+            </button>
+          </span>
+        </label>
+        <label>
+          Confirmar senha
+          <span class="password-field">
+            <input type="password" id="passwordResetConfirmPassword" placeholder="Confirme a nova senha" autocomplete="new-password" required>
+            <button class="password-toggle" type="button" data-password-toggle="passwordResetConfirmPassword" aria-label="Mostrar senha" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5c5.2 0 8.6 4.5 9.7 6.2a1.5 1.5 0 0 1 0 1.6C20.6 14.5 17.2 19 12 19s-8.6-4.5-9.7-6.2a1.5 1.5 0 0 1 0-1.6C3.4 9.5 6.8 5 12 5Zm0 2C8.1 7 5.4 10.1 4.3 12c1.1 1.9 3.8 5 7.7 5s6.6-3.1 7.7-5C18.6 10.1 15.9 7 12 7Zm0 2.2a2.8 2.8 0 1 1 0 5.6 2.8 2.8 0 0 1 0-5.6Z"/></svg>
+            </button>
+          </span>
+        </label>
+        <button class="primary-button full" id="passwordResetConfirmSubmit" type="submit">Salvar nova senha</button>
+      </form>
+    </section>
+  </div>
+  <div class="modal-backdrop settings-account-modal-backdrop" id="settingsAccountModal" hidden>
+    <section class="modal-card settings-account-modal" role="dialog" aria-modal="true" aria-labelledby="settingsAccountModalTitle">
+      <div class="settings-account-modal-head">
+        <div class="settings-account-modal-title">
+          <span class="settings-account-modal-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5Z"/></svg>
+          </span>
+          <div>
+            <h2 id="settingsAccountModalTitle">Alterar conta</h2>
+            <p id="settingsAccountModalText">Atualize os dados da sua conta.</p>
+          </div>
+        </div>
+        <button class="settings-account-modal-close" id="settingsAccountModalClose" type="button" aria-label="Fechar">×</button>
+      </div>
+      <form class="settings-account-modal-form" id="settingsAccountModalForm">
+        <div class="settings-account-modal-fields" id="settingsAccountModalFields"></div>
+        <div class="settings-account-modal-actions">
+          <button class="settings-account-cancel-button" type="button" id="settingsAccountModalCancel">Cancelar</button>
+          <button class="settings-account-submit-button" type="submit" id="settingsAccountModalSubmit">Salvar</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  <script src="/socket.io/socket.io.js"></script>
+  <link rel="stylesheet" href="/onboarding.css?v=1">
+  <script src="/onboarding.js?v=1"></script>
+  <link rel="stylesheet" href="/quiz.css?v=20261008-v1">
+  <link rel="stylesheet" href="/arcade.css?v=20261119-termo-hints-v1">
+  <script src="/arcade.js?v=20261119-termo-hints-v1"></script>
+  <script src="/quiz.js?v=20261013-random-31-v7"></script>
+  <script src="/media-carousel.js?v=20261014-v1"></script>
+  <script src="/profile-games-catalog.js?v=20261109-v1"></script>
+  <script src="/script.js?v=20261119-admin-lobbyarcade-v1"></script>
+  <script src="/admin-badges.js?v=20261013-groups-v2"></script>
+  <script src="/level-progress.js?v=20261013-v1"></script>
+  <script src="/post-owner-menu.js?v=20261014-v1"></script>
+  <script src="/community-post-actions.js?v=20261014-v1"></script>
+  <script src="/chat-details-actions.js?v=20261014-v1"></script>
+  <script src="/messages-settings.js?v=20261015-account-chat-v2"></script>
+  <script src="/conversation-search.js?v=20261014-v1"></script>
+  <script src="/forum-up.js?v=20261014-v1"></script>
+  <script src="/party-chat.js?v=20261015-emojis-v2"></script>
+  <script src="/players.js?v=20261015-party-chat-v7"></script>
+  <script src="/help.js?v=20261014-v2"></script>
+  <script src="/admin-emojis.js?v=20261013-v1"></script>
+  <script src="/admin-packs.js?v=20261013-v1"></script>
+  <script src="/admin-banners.js?v=20261013-v1"></script>
+  <script src="/admin-quiz.js?v=20261013-31-themes-v2"></script>
+  <script src="/admin-lobbyarcade.js?v=20261119-admin-lobbyarcade-v1"></script>
+  <script src="/advertiser.js?v=20261014-video-v8"></script>
+  <script>
+    (() => {
+      const section = document.querySelector('[data-admin-section="backup"] .admin-placeholder');
+      if (!section) return;
+      const panel = document.createElement("div");
+      panel.className = "admin-release-history";
+      panel.innerHTML = '<div class="admin-release-history-heading"><div><span class="admin-release-eyebrow">PROTEÇÃO DOS DADOS</span><h3>Backups dos dados</h3><p>Mantemos até dez cópias neste servidor. Baixe o arquivo de recuperação e guarde-o em outro local; a restauração deve ser feita com assistência técnica.</p></div><button type="button" id="createAdminBackup"><span aria-hidden="true">＋</span> Criar backup</button></div><div id="adminDataBackups" class="admin-release-list" aria-live="polite"><p class="admin-release-empty">Carregando backups…</p></div>';
+      section.appendChild(panel);
+      const backupList = panel.querySelector("#adminDataBackups");
+      const createBackupButton = panel.querySelector("#createAdminBackup");
+      const api = async (method, path, payload = {}) => {
+        const response = await fetch(path, {
+          method,
+          headers: {
+            ...(state.token ? { Authorization: `Bearer ${state.token}` } : {}),
+            ...(method === "POST" ? { "Content-Type": "application/json" } : {})
+          },
+          ...(method === "POST" ? { body: JSON.stringify(payload) } : {})
+        });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(body.message || `Erro HTTP ${response.status}`);
+        return body;
+      };
+      const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+      const formatDate = (value) => value ? new Date(value).toLocaleString("pt-BR") : "Data não disponível";
+      const formatSize = (value) => value < 1024 * 1024 ? `${Math.max(1, Math.round(value / 1024))} KB` : `${(value / (1024 * 1024)).toFixed(1)} MB`;
+      const updateBackups = async () => {
+        try {
+          const { backups } = await api("GET", "/api/admin/backups");
+          backupList.innerHTML = backups.length ? backups.map((backup) => `<article class="admin-release-row"><span class="admin-release-mark" aria-hidden="true">↓</span><div class="admin-release-info"><strong>Backup dos dados</strong><small>${escapeHtml(formatDate(backup.createdAt))} · ${escapeHtml(formatSize(backup.size))}</small></div><div class="admin-release-actions"><button type="button" class="admin-backup-verify" data-admin-backup-verify="${escapeHtml(backup.filename)}">Verificar</button><a class="admin-release-rollback" href="/api/admin/backups/${encodeURIComponent(backup.filename)}/restore-download" data-admin-backup-download="${escapeHtml(backup.filename)}">Baixar recuperação</a></div></article>`).join("") : '<p class="admin-release-empty">Nenhum backup criado ainda.</p>';
+        } catch (error) { backupList.innerHTML = `<p class="admin-release-empty">Não foi possível carregar os backups: ${escapeHtml(error.message)}</p>`; }
+      };
+      createBackupButton.addEventListener("click", async () => {
+        createBackupButton.disabled = true;
+        try {
+          const result = await api("POST", "/api/admin/backups");
+          await updateBackups();
+          window.alert(`${result.message}\n\nO backup está disponível na lista para guardar fora do servidor.`);
+        } catch (error) { window.alert(`Não foi possível criar o backup: ${error.message}`); }
+        finally { createBackupButton.disabled = false; }
+      });
+      backupList.addEventListener("click", async (event) => {
+        const verifyButton = event.target.closest("[data-admin-backup-verify]");
+        if (verifyButton) {
+          verifyButton.disabled = true;
+          try {
+            const result = await api("POST", "/api/admin/backups/verify", { filename: verifyButton.dataset.adminBackupVerify });
+            window.alert(`Backup íntegro.\nCriado em: ${formatDate(result.createdAt)}\nMídias locais incluídas: ${result.mediaFiles}.`);
+          } catch (error) { window.alert(`Verificação falhou: ${error.message}`); }
+          finally { verifyButton.disabled = false; }
+          return;
+        }
+        const link = event.target.closest("[data-admin-backup-download]");
+        if (!link) return;
+        event.preventDefault();
+        try {
+          const response = await fetch(link.href, { headers: state.token ? { Authorization: `Bearer ${state.token}` } : {} });
+          if (!response.ok) throw new Error((await response.json().catch(() => ({}))).message || `Erro HTTP ${response.status}`);
+          const url = URL.createObjectURL(await response.blob());
+          const anchor = document.createElement("a");
+          anchor.href = url;
+          anchor.download = link.dataset.adminBackupDownload.replace(/\.json\.gz$/, ".restore.lcb");
+          anchor.click();
+          URL.revokeObjectURL(url);
+        } catch (error) { window.alert(`Não foi possível baixar o backup: ${error.message}`); }
+      });
+      void updateBackups();
+    })();
+  </script>
+  <!-- STAGING-PUBLISH-CONTROL-START -->
+  <script>
+    (() => {
+      const button = document.getElementById("publishSiteButton");
+      const versionsList = document.getElementById("adminSiteVersions");
+      const refreshVersionsButton = document.getElementById("refreshSiteVersions");
+      if (!button || !versionsList || !refreshVersionsButton) return;
+      let publishTimer = null;
+      const api = async (method, path, payload = {}) => {
+        const response = await fetch(path, {
+          method,
+          headers: {
+            ...(state.token ? { Authorization: `Bearer ${state.token}` } : {}),
+            ...(method === "POST" ? { "Content-Type": "application/json" } : {})
+          },
+          ...(method === "POST" ? { body: JSON.stringify(payload) } : {})
+        });
+        const body = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(body.message || `Erro HTTP ${response.status}`);
+        return body;
+      };
+      const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+      const formatDate = (value) => value ? new Date(value).toLocaleString("pt-BR") : "Data não disponível";
+      const renderVersions = (versions, working, currentRelease) => {
+        if (!versions?.length) {
+          versionsList.innerHTML = '<p class="admin-release-empty">Nenhuma versão publicada foi encontrada ainda.</p>';
+          return;
+        }
+        versionsList.innerHTML = versions.map((version) => {
+          const current = version.isCurrent || version.releaseId === currentRelease?.releaseId;
+          const action = version.action === "baseline" ? "Versão inicial" : version.action === "rollback" ? "Versão restaurada" : "Publicação";
+          const semanticVersion = version.version || "1.0.0";
+          const label = current ? "" : `<button type="button" class="admin-release-rollback" data-release-rollback="${escapeHtml(version.releaseId)}" data-version="${escapeHtml(semanticVersion)}" ${working ? "disabled" : ""}>${working ? "Aguarde…" : `Reverter ${escapeHtml(semanticVersion)}`}</button>`;
+          return `<article class="admin-release-row${current ? " is-current" : ""}"><span class="admin-release-mark" aria-hidden="true">${current ? "✓" : "↗"}</span><div class="admin-release-info"><div class="admin-release-title"><strong>Versão ${escapeHtml(semanticVersion)}</strong>${current ? '<span class="admin-release-current">Atual</span>' : ""}</div><small class="admin-release-action">${escapeHtml(action)} <span>·</span> ${escapeHtml(formatDate(version.deployedAt))}</small><code title="Identificador interno">${escapeHtml(version.releaseId)}</code></div><div class="admin-release-actions">${label}</div></article>`;
+        }).join("");
+      };
+      const update = async () => {
+        try {
+          const info = await api("GET", "/api/admin/publish/status");
+          const stateName = info.publish?.state || "idle";
+          const working = ["starting", "publishing", "starting-rollback"].includes(stateName);
+          button.disabled = !info.deployment.configured || working || !state.token;
+          button.textContent = working ? `Publicando ${info.deployment.nextVersion || "versão"}…` : "Publicar";
+          renderVersions(info.deployment.versions, working, info.deployment.currentRelease);
+          refreshVersionsButton.disabled = working;
+          button.title = !info.deployment.configured
+            ? "O processo local de produção ainda não foi registrado."
+            : stateName === "published" ? `Última publicação: ${new Date(info.publish.publishedAt).toLocaleString("pt-BR")}`
+              : stateName === "failed" ? `Falha: ${info.publish.error || "erro desconhecido"}` : `Publica a versão ${info.deployment.nextVersion || "seguinte"} em www.lobbychat.com.br.`;
+          if (stateName === "published" || stateName === "reverted" || stateName === "rolled_back" || stateName === "failed") {
+            if (publishTimer) { clearInterval(publishTimer); publishTimer = null; }
+            if (stateName === "published") button.title = `Versão ${info.publish.version || ""} publicada em ${new Date(info.publish.publishedAt).toLocaleString("pt-BR")}`;
+            if (stateName === "rolled_back") button.title = `A publicação falhou e a versão anterior foi restaurada: ${info.publish.error || ""}`;
+            if (stateName === "reverted") refreshVersionsButton.title = `Versão ${info.publish.version || ""} restaurada.`;
+          }
+        } catch (error) {
+          button.disabled = true;
+          button.title = error.message;
+          versionsList.innerHTML = `<p class="admin-release-empty">Não foi possível carregar o histórico: ${escapeHtml(error.message)}</p>`;
+        }
+      };
+      button.addEventListener("click", async () => {
+        if (!window.confirm("Publicar agora a versão aberta no staging em www.lobbychat.com.br? O site público será reiniciado brevemente. Os dados dos usuários e uploads serão preservados.")) return;
+        button.disabled = true;
+        button.textContent = "Preparando…";
+        try {
+          await api("POST", "/api/admin/publish");
+          button.textContent = "Publicando…";
+          publishTimer = setInterval(update, 2000);
+          await update();
+        } catch (error) {
+          button.disabled = false;
+          button.textContent = "Publicar";
+          window.alert(`Não foi possível publicar: ${error.message}`);
+        }
+      });
+      versionsList.addEventListener("click", async (event) => {
+        const rollbackButton = event.target.closest("[data-release-rollback]");
+        if (!rollbackButton) return;
+        try {
+          const releaseId = rollbackButton.dataset.releaseRollback;
+          const versionLabel = rollbackButton.dataset.version || releaseId;
+          if (!window.confirm(`Restaurar a versão ${versionLabel} em www.lobbychat.com.br? O servidor público será reiniciado brevemente; os dados dos usuários e uploads serão preservados.`)) return;
+          refreshVersionsButton.disabled = true;
+          await api("POST", "/api/admin/rollback", { releaseId });
+          publishTimer = setInterval(update, 2000);
+          await update();
+        } catch (error) {
+          window.alert(`Não foi possível reverter: ${error.message}`);
+        }
+      });
+      refreshVersionsButton.addEventListener("click", update);
+      update();
+      setInterval(() => { if (state.token) update(); }, 5000);
+    })();
+  </script>
+  <!-- STAGING-PUBLISH-CONTROL-END -->
+  <dialog class="message-forward-dialog public-profile-report-dialog" id="publicProfileReportDialog" aria-labelledby="publicProfileReportTitle">
+    <form id="publicProfileReportForm" method="dialog">
+      <header>
+        <div><h2 id="publicProfileReportTitle">Denunciar conta</h2><p id="publicProfileReportUser">Selecione o motivo da denúncia.</p></div>
+        <button type="button" aria-label="Fechar" onclick="document.getElementById('publicProfileReportDialog').close()">×</button>
+      </header>
+      <label for="publicProfileReportReason">Motivo</label>
+      <select id="publicProfileReportReason" required>
+        <option value="">Selecione um motivo</option>
+        <option value="assédio ou bullying">Assédio ou bullying</option>
+        <option value="spam">Spam</option>
+        <option value="conta falsa">Conta falsa</option>
+        <option value="conteúdo inadequado">Conteúdo inadequado</option>
+        <option value="outro">Outro</option>
+      </select>
+      <label for="publicProfileReportDetails">Detalhes (opcional)</label>
+      <textarea id="publicProfileReportDetails" maxlength="1000" rows="4" placeholder="Conte um pouco mais para a equipe de moderação"></textarea>
+      <footer><button class="secondary-button" type="button" onclick="document.getElementById('publicProfileReportDialog').close()">Cancelar</button><button class="primary-button" type="submit">Enviar denúncia</button></footer>
+    </form>
+  </dialog>
+</body>
+</html>
+
+
+
+
+

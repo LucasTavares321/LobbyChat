@@ -1,0 +1,43 @@
+[
+  {
+    "id": "valorant",
+    "name": "Valorant",
+    "banner": "/assets/players/valorant-v1.webp",
+    "icon": "/assets/players/icons/valorant.svg"
+  },
+  {
+    "id": "cs2",
+    "name": "Counter-Strike 2",
+    "banner": "/assets/players/cs2-v1.webp"
+  },
+  {
+    "id": "fortnite",
+    "name": "Fortnite",
+    "banner": "/assets/players/fortnite-v1.webp"
+  },
+  {
+    "id": "minecraft",
+    "name": "Minecraft",
+    "banner": "/assets/players/minecraft-v1.webp"
+  },
+  {
+    "id": "brawlhalla",
+    "name": "Brawlhalla",
+    "banner": "/assets/players/brawlhalla-v1.webp"
+  },
+  {
+    "id": "lol",
+    "name": "League of Legends",
+    "banner": "/assets/players/lol-v1.webp"
+  },
+  {
+    "id": "rocketleague",
+    "name": "Rocket League",
+    "banner": "/assets/players/rocketleague-v1.webp"
+  },
+  {
+    "id": "roblox",
+    "name": "Roblox",
+    "banner": "/assets/players/roblox-v1.webp"
+  }
+]

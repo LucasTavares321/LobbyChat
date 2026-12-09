@@ -1,0 +1,11 @@
+(() => {
+ const panel=document.getElementById('conversationSearch'),input=document.getElementById('conversationSearchInput'),messages=document.getElementById('chatMessages'),count=document.getElementById('conversationSearchCount');if(!panel||!messages)return;
+ let matches=[],index=0;
+ const normalize=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ function update(scroll=true){messages.querySelectorAll('.chat-search-match').forEach(el=>el.classList.remove('chat-search-match'));const query=normalize(input.value.trim());matches=query?[...messages.querySelectorAll('.bubble')].filter(b=>normalize(b.querySelector(':scope > span')?.textContent||'').includes(query)):[];index=Math.min(index,Math.max(0,matches.length-1));count.textContent=query?(matches.length?`${index+1} de ${matches.length}`:'Nenhuma mensagem encontrada'):'';panel.querySelectorAll('[data-chat-search-step]').forEach(b=>b.disabled=!matches.length);if(matches.length){matches[index].classList.add('chat-search-match');if(scroll)matches[index].scrollIntoView({block:'nearest',behavior:'smooth'});}}
+ document.querySelectorAll('.chat-toolbar button').forEach(button=>{const label=button.getAttribute('aria-label');if(label==='Chamada de voz'||label==='Chamada de vídeo')button.addEventListener('click',()=>showToast('Esse recurso ainda não está disponível'));if(label==='Buscar na conversa')button.addEventListener('click',()=>{panel.hidden=!panel.hidden;if(!panel.hidden){input.focus();update();}else messages.querySelectorAll('.chat-search-match').forEach(el=>el.classList.remove('chat-search-match'));});});
+ input.addEventListener('input',()=>{index=0;update();});panel.querySelectorAll('[data-chat-search-step]').forEach(b=>b.onclick=()=>{if(matches.length){index=(index+Number(b.dataset.chatSearchStep)+matches.length)%matches.length;update();}});
+ function close(){panel.hidden=true;input.value='';update(false);}
+ document.getElementById('conversationSearchClose').onclick=close;input.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='Enter'){e.preventDefault();if(matches.length){index=(index+(e.shiftKey?-1:1)+matches.length)%matches.length;update();}}});
+ new MutationObserver(()=>{if(!panel.hidden)update(false);}).observe(messages,{childList:true});
+})();

@@ -1,0 +1,8 @@
+const OPTIONS=['Multiplayer','FPS','Single-player','RPG','Battle Royale','Esportes','Estratégia','Co-op','Casual'];
+const normalize=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]/g,'');
+const GAME_INTERESTS={valorant:['FPS','Multiplayer'],counterstrike2:['FPS','Multiplayer'],cs2:['FPS','Multiplayer'],csgo:['FPS','Multiplayer'],fortnite:['Battle Royale','Multiplayer'],apexlegends:['FPS','Battle Royale','Multiplayer'],warzone:['FPS','Battle Royale','Multiplayer'],leagueoflegends:['Multiplayer','Estratégia'],dota2:['Multiplayer','Estratégia'],minecraft:['Single-player','Multiplayer'],eldenring:['RPG','Single-player'],thewitcher3:['RPG','Single-player'],cyberpunk2077:['RPG','Single-player'],stardewvalley:['Casual','Single-player','Co-op'],rocketleague:['Esportes','Multiplayer'],overwatch2:['FPS','Multiplayer'],terraria:['Single-player','Co-op']};
+function validateAudience(raw){let values;try{values=raw?JSON.parse(raw):[];}catch{throw Error('Público inválido.');}if(!Array.isArray(values)||values.some(v=>!OPTIONS.includes(v)))throw Error('Selecione interesses válidos.');return [...new Set(values)];}
+function matchesAudience(ad,user,communities=[]){if(!ad.targetInterests?.length)return true;const interests=new Set();for(const game of user?.games||[]){for(const tag of GAME_INTERESTS[normalize(game)]||[])interests.add(tag);}
+ const values=communities.filter(c=>(c.members||[]).includes(user?.id)).flatMap(c=>[c.category,...(c.tags||[])]);for(const value of values)for(const option of OPTIONS)if(normalize(value)===normalize(option))interests.add(option);
+ return ad.targetInterests.some(tag=>interests.has(tag));}
+module.exports={OPTIONS,validateAudience,matchesAudience};

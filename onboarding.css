@@ -1,0 +1,26 @@
+.onboarding-dialog { width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid #3d4160; border-radius: 24px; color: #f3f4ff; background: #121525; box-shadow: 0 24px 100px #0009; color-scheme: dark; scrollbar-width: thin; scrollbar-color: #168999 #080d20; }
+.onboarding-dialog::-webkit-scrollbar { width: 8px; }
+.onboarding-dialog::-webkit-scrollbar-track { background: #080d20; border-radius: 12px; }
+.onboarding-dialog::-webkit-scrollbar-thumb { background: #168999; border: 1px solid #080d20; border-radius: 12px; }
+.onboarding-dialog::-webkit-scrollbar-thumb:hover { background: #27b8c6; }
+.onboarding-dialog::backdrop { background: #050714db; backdrop-filter: blur(8px); }
+.onboarding-card { padding: 32px; font-family: Inter, sans-serif; }
+.onboarding-top, .onboarding-actions { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.onboarding-top > span, .onboarding-kicker { color: #b5a2ff; font-size: 12px; font-weight: 700; letter-spacing: .1em; }
+.onboarding-dialog button { font: inherit; cursor: pointer; }
+.onboarding-top button, .onboarding-actions > button:not(.primary-button), #onboardingLater { background: transparent; border: 0; color: #c5c8de; padding: 10px 0; }
+.onboarding-progress { display: flex; gap: 12px; padding: 0; margin: 28px 0; list-style: none; }
+.onboarding-progress li { flex: 1; border-top: 3px solid #34384e; padding-top: 10px; font-size: 12px; color: #b7bbd0; }
+.onboarding-progress li.reached { border-color: #a08aff; color: #eee8ff; }
+.onboarding-card h1 { font-size: clamp(24px, 5vw, 32px); margin: 10px 0; line-height: 1.2; }
+.onboarding-description { color: #bfc4d9; line-height: 1.6; margin-bottom: 24px; }
+.onboarding-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.onboarding-option { display: flex; flex-direction: column; gap: 6px; text-align: left; min-height: 56px; padding: 16px; border-radius: 12px; border: 1px solid #424761; background: #1d2135; color: #f4f4ff; overflow-wrap: anywhere; }
+.onboarding-option[aria-pressed="true"] { border-color: #b09aff; background: #392d5c; box-shadow: inset 0 0 0 1px #b09aff; }
+.onboarding-option small { color: #c5c8de; line-height: 1.4; }
+.onboarding-dialog button:focus-visible { outline: 3px solid #6ce7e0; outline-offset: 3px; }
+.onboarding-dialog button:disabled { opacity: .55; cursor: default; }
+.onboarding-error { min-height: 24px; color: #ffb7bd; line-height: 1.5; }
+.onboarding-actions { margin-top: 16px; }
+.onboarding-actions .primary-button { margin-left: auto; padding: 14px 22px; }
+@media(max-width: 520px) { .onboarding-card { padding: 22px 18px; } .onboarding-top { align-items: flex-start; } .onboarding-top button { padding-top: 0; font-size: 12px; } .onboarding-options { gap: 8px; } .onboarding-option { padding: 12px; font-size: 13px; } .onboarding-actions .primary-button { padding: 14px; } }

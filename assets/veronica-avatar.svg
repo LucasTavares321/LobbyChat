@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="14" x2="116" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#2ef6ff"/>
+      <stop offset=".52" stop-color="#8e6bff"/>
+      <stop offset="1" stop-color="#ff3df2"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="38" y1="47" x2="91" y2="82" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07111f"/>
+      <stop offset="1" stop-color="#182342"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="32" fill="#080b16"/>
+  <circle cx="64" cy="64" r="52" fill="url(#bg)"/>
+  <path d="M32 58c0-14 11-25 25-25h14c14 0 25 11 25 25v19c0 12-10 22-22 22H54c-12 0-22-10-22-22V58Z" fill="#10182d" stroke="#d8fbff" stroke-width="4"/>
+  <path d="M43 59c0-8 6-14 14-14h14c8 0 14 6 14 14v10c0 8-6 14-14 14H57c-8 0-14-6-14-14V59Z" fill="url(#visor)"/>
+  <circle cx="56" cy="64" r="5" fill="#2ef6ff"/>
+  <circle cx="72" cy="64" r="5" fill="#b8ff3d"/>
+  <path d="M51 91h26" stroke="#d8fbff" stroke-width="5" stroke-linecap="round"/>
+  <path d="M64 28V16" stroke="#b8ff3d" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="64" cy="14" r="6" fill="#b8ff3d"/>
+  <text x="64" y="116" text-anchor="middle" font-family="Arial, sans-serif" font-size="15" font-weight="900" fill="#fff">V3R0</text>
+</svg>

@@ -1,0 +1,1 @@
+const sharp=require('sharp');sharp('C:/Users/Dozz_TI2/.codex/generated_images/01a11cb9-b95e-71e1-8b75-3de2b8c4e292/exec-1b381b81-8078-43f2-9ddd-d769d0bb2096.png').trim().resize({width:640,withoutEnlargement:true}).webp({quality:90}).toFile('assets/players/lobby-party-ghosts-v1.webp').then(()=>console.log('Arte preparada.'));

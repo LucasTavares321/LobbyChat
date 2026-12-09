@@ -1,0 +1,17 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.staging-data/
+.releases/
+.production-data/
+.publish-key
+.publish-ready.json
+.publish-status.json
+.production-release.json
+.production.pid
+.publish.log
+.release-history.json
+uploads/
+backups/
+*.log

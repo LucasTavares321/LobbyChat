@@ -1,0 +1,27 @@
+{
+  "name": "lobbychat",
+  "version": "1.0.0",
+  "description": "Rede social gamer com comunidades, mensagens em tempo real e jogos.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "staging": "node staging-server.js",
+    "tunnel": "cloudflared tunnel --protocol http2 --url http://127.0.0.1:3334",
+    "test": "node --test tests/*.test.js",
+    "pagbank:export": "node pagbank-audit.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1064.0",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^2.0.2",
+    "nodemailer": "^9.0.1",
+    "pg": "^8.21.0",
+    "sharp": "^0.34.5",
+    "socket.io": "^4.8.1",
+    "socket.io-client": "^4.8.3"
+  }
+}
